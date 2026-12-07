@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigasi Multi Tujuan - Kampus ITS</title>
+
+  <!-- CSS Leaflet 1.9.4 dari CDN jsdelivr untuk tampilan peta dan marker -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+  >
+
+  <!-- CSS buatan kita sendiri untuk mengatur layout dan tema warna ungu -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Pembungkus utama: panel kiri untuk kontrol dan kanan untuk peta -->
+  <div class="wadah-aplikasi">
+    <!-- Panel kiri tempat menampilkan informasi, pilihan titik, dan hasil -->
+    <aside class="panel-kiri">
+      <header class="header-panel">
+        <h1>Navigasi Multi Tujuan</h1>
+        <p>Kampus ITS Sukolilo &bull; Struktur Data &amp; Analisa Algoritma (EC234303)</p>
+      </header>
+
+      <div class="isi-panel">
+        <!-- Kartu sementara untuk Tahap 1 sebelum fitur interaksi ditambahkan -->
+        <section class="kartu">
+          <h2>Peta Kampus ITS (Tahap 1)</h2>
+          <p class="teks-petunjuk">
+            Peta sudah menampilkan seluruh <strong>13 lokasi</strong> dan
+            <strong>jaringan jalan dua arah</strong> di Kampus ITS Sukolilo.
+          </p>
+          <p class="teks-petunjuk">
+            Arahkan kursor ke titik ungu pada peta untuk melihat nama lokasinya.
+          </p>
+          <div class="info-ringkas">
+            <span>Total Lokasi: <strong id="jumlah-lokasi">0</strong></span>
+            <span>Total Jalan: <strong id="jumlah-jalan">0</strong></span>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Area utama sebelah kanan tempat peta Leaflet dirender -->
+    <main class="wadah-peta">
+      <div id="peta"></div>
+    </main>
+  </div>
+
+  <!-- Urutan script WAJIB: leaflet -> data.js -> algoritma.js -> app.js -->
+  <!-- Karena app.js membutuhkan fungsi dari algoritma.js dan data dari data.js -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/algoritma.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

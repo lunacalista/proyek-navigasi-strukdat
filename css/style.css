@@ -1,0 +1,154 @@
+/* =========================================================
+   Variabel Warna Tema (Tema Ungu)
+   Cukup ubah nilai warna di :root ini jika ingin mengganti
+   tema warna seluruh aplikasi di kemudian hari.
+   ========================================================= */
+:root {
+  --warna-tema-tua: #4c1d95;
+  --warna-tema-utama: #7c3aed;
+  --warna-tema-muda: #ede9fe;
+  --warna-tema-border: #c4b5fd;
+  --warna-latar: #f5f3ff;
+  --warna-kartu: #ffffff;
+  --warna-teks: #1f2937;
+  --warna-teks-redup: #6b7280;
+  --warna-garis-batas: #e5e7eb;
+}
+
+/* Reset dasar agar ukuran elemen konsisten di semua browser */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--warna-teks);
+  background-color: var(--warna-latar);
+}
+
+/* Layout utama: panel kiri 380px + peta memenuhi sisa lebar layar */
+.wadah-aplikasi {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Panel kiri bisa di-scroll jika isi kartu melebihi tinggi layar */
+.panel-kiri {
+  width: 380px;
+  min-width: 380px;
+  height: 100%;
+  background-color: var(--warna-latar);
+  border-right: 1px solid var(--warna-garis-batas);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* Header panel dengan gradasi ungu tua ke violet */
+.header-panel {
+  background: linear-gradient(135deg, var(--warna-tema-tua), var(--warna-tema-utama));
+  color: #ffffff;
+  padding: 20px;
+}
+
+.header-panel h1 {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.header-panel p {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.isi-panel {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Kartu putih bersudut membulat untuk setiap bagian panel */
+.kartu {
+  background-color: var(--warna-kartu);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(76, 29, 149, 0.08);
+  border: 1px solid var(--warna-garis-batas);
+}
+
+.kartu h2 {
+  font-size: 1rem;
+  color: var(--warna-tema-tua);
+  margin-bottom: 8px;
+}
+
+.teks-petunjuk {
+  font-size: 0.88rem;
+  color: var(--warna-teks-redup);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.info-ringkas {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--warna-tema-muda);
+  border: 1px solid var(--warna-tema-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  color: var(--warna-tema-tua);
+}
+
+/* Peta memenuhi sisa layar di sebelah kanan */
+.wadah-peta {
+  flex: 1;
+  height: 100%;
+}
+
+#peta {
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================================
+   Tampilan Marker Kustom (L.divIcon)
+   Lingkaran dengan border putih dan bayangan agar jelas di peta.
+   ========================================================= */
+.marker-lokasi {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--warna-tema-utama);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+/* Tampilan responsif untuk layar HP: peta di atas, panel di bawah */
+@media (max-width: 768px) {
+  .wadah-aplikasi {
+    flex-direction: column-reverse;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .wadah-peta {
+    width: 100%;
+    height: 55vh;
+  }
+
+  .panel-kiri {
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    border-right: none;
+    border-top: 1px solid var(--warna-garis-batas);
+  }
+}
