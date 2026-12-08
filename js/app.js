@@ -33,9 +33,6 @@ let modeTerpilih = "urutan";
 let urutanHasilTerakhir = null;
 let daftarRuasTerakhir = null;
 
-// Menyimpan ID timer animasi Mode Belajar agar bisa dihentikan sebelum animasi baru
-let timerAnimasiBelajar = null;
-
 // Menyimpan marker dan timer animasi kendaraan di sepanjang rute
 let markerKendaraan = null;
 let timerAnimasiKendaraan = null;
@@ -141,14 +138,6 @@ function formatMeter(angka) {
   return angka.toLocaleString("id-ID") + " m";
 }
 
-// Menghentikan animasi penelusuran BFS/DFS jika sedang berjalan
-function hentikanAnimasiBelajar() {
-  if (timerAnimasiBelajar !== null) {
-    clearInterval(timerAnimasiBelajar);
-    timerAnimasiBelajar = null;
-  }
-}
-
 // Menghentikan animasi kendaraan dan menghapus ikon kendaraan dari peta
 function hentikanAnimasiKendaraan() {
   if (timerAnimasiKendaraan !== null) {
@@ -163,7 +152,6 @@ function hentikanAnimasiKendaraan() {
 
 // Menghapus garis rute lama dan menyembunyikan kartu hasil setiap kali pilihan berubah
 function bersihkanHasilRute() {
-  hentikanAnimasiBelajar();
   hentikanAnimasiKendaraan();
   urutanHasilTerakhir = null;
   daftarRuasTerakhir = null;
@@ -236,8 +224,6 @@ function resetSemuaPilihan() {
   titikAwal = null;
   daftarTujuan = [];
   bersihkanHasilRute();
-  setTombolBelajarAktif(null);
-  document.getElementById("wadah-hasil-belajar").hidden = true;
   perbaruiSemuaTampilan();
 }
 
@@ -625,8 +611,6 @@ function jalankanAnimasiKendaraan(daftarRuas) {
 // Menjalankan validasi, pengecekan konektivitas BFS, lalu menghitung dan menggambar rute
 function tanganiHitungRute() {
   sembunyikanPeringatan();
-  hentikanAnimasiBelajar();
-  setTombolBelajarAktif(null);
 
   if (titikAwal === null) {
     tampilkanPeringatan("Pilih Titik Awal (S) terlebih dahulu di peta.");
@@ -673,140 +657,6 @@ function tanganiHitungRute() {
   jalankanAnimasiKendaraan(hasilRute.ruas);
 }
 
-// Menyorot tombol Mode Belajar yang sedang aktif
-function setTombolBelajarAktif(idTombolAktif) {
-  const daftarIdTombol = ["tombol-bfs", "tombol-dfs", "tombol-pohon"];
-  for (let i = 0; i < daftarIdTombol.length; i++) {
-    const tombol = document.getElementById(daftarIdTombol[i]);
-    if (daftarIdTombol[i] === idTombolAktif) {
-      tombol.classList.add("aktif");
-    } else {
-      tombol.classList.remove("aktif");
-    }
-  }
-}
-
-// Menentukan titik awal untuk Mode Belajar: pakai titikAwal jika ada, atau default "gerbang"
-function ambilAkarModeBelajar() {
-  if (titikAwal !== null) {
-    return titikAwal;
-  }
-  return "gerbang";
-}
-
-// Menyalakan marker satu per satu dengan nomor langkah sesuai urutan BFS atau DFS
-function jalankanAnimasiPenelusuran(jenisAlgoritma) {
-  hentikanAnimasiBelajar();
-  hentikanAnimasiKendaraan();
-  perbaruiMarkerDiPeta();
-
-  const idTombol = jenisAlgoritma === "BFS" ? "tombol-bfs" : "tombol-dfs";
-  setTombolBelajarAktif(idTombol);
-
-  const idMulai = ambilAkarModeBelajar();
-  const lokasiMulai = cariLokasiBerdasarkanId(idMulai);
-
-  const urutanKunjungan =
-    jenisAlgoritma === "BFS"
-      ? bfs(graphKampus, idMulai)
-      : dfs(graphKampus, idMulai);
-
-  const wadahBelajar = document.getElementById("wadah-hasil-belajar");
-  const judulBelajar = document.getElementById("judul-hasil-belajar");
-  const isiBelajar = document.getElementById("isi-hasil-belajar");
-
-  judulBelajar.textContent =
-    "Urutan " + jenisAlgoritma + " (mulai dari " + lokasiMulai.nama + "):";
-  isiBelajar.textContent = "Memulai penelusuran...";
-  wadahBelajar.hidden = false;
-
-  const barisTeksUrutan = [];
-  let langkah = 0;
-
-  // Jalankan satu langkah penelusuran setiap 450 milidetik
-  timerAnimasiBelajar = setInterval(function () {
-    if (langkah >= urutanKunjungan.length) {
-      hentikanAnimasiBelajar();
-      return;
-    }
-
-    const idNode = urutanKunjungan[langkah];
-    const nomorLangkah = langkah + 1;
-    const lokasi = cariLokasiBerdasarkanId(idNode);
-
-    // Nyalakan marker menjadi ungu terang bernomor langkah
-    petaMarker[idNode].setIcon(
-      buatIkonMarker("marker-belajar", String(nomorLangkah), 28)
-    );
-
-    // Tambahkan nama lokasi ke daftar teks urutan di panel
-    barisTeksUrutan.push(nomorLangkah + ". " + lokasi.nama);
-    isiBelajar.textContent = barisTeksUrutan.join("\n");
-
-    langkah = langkah + 1;
-  }, 450);
-}
-
-// Menyusun teks pohon berindentasi secara rekursif dari struktur pohon buatPohon()
-function susunTeksPohon(pohon, idNode, awalan, apakahTerakhir, apakahAkar) {
-  const simpul = pohon.node[idNode];
-  const lokasi = cariLokasiBerdasarkanId(idNode);
-  const daftarBaris = [];
-
-  if (apakahAkar === true) {
-    daftarBaris.push(lokasi.nama + " (akar)");
-  } else {
-    const cabang = apakahTerakhir === true ? "└── " : "├── ";
-    daftarBaris.push(awalan + cabang + lokasi.nama);
-  }
-
-  // Hitung indentasi untuk anak-anak dari simpul ini
-  let awalanAnak = awalan;
-  if (apakahAkar === false) {
-    awalanAnak = awalan + (apakahTerakhir === true ? "    " : "│   ");
-  }
-
-  for (let i = 0; i < simpul.anak.length; i++) {
-    const idAnak = simpul.anak[i];
-    const anakTerakhir = i === simpul.anak.length - 1;
-    const barisAnak = susunTeksPohon(pohon, idAnak, awalanAnak, anakTerakhir, false);
-
-    for (let j = 0; j < barisAnak.length; j++) {
-      daftarBaris.push(barisAnak[j]);
-    }
-  }
-
-  return daftarBaris;
-}
-
-// Membangun Tree dari hasil BFS lalu menampilkannya sebagai pohon berindentasi
-function tampilkanPohonBFS() {
-  hentikanAnimasiBelajar();
-  hentikanAnimasiKendaraan();
-  perbaruiMarkerDiPeta();
-  setTombolBelajarAktif("tombol-pohon");
-
-  const idAkar = ambilAkarModeBelajar();
-  const lokasiAkar = cariLokasiBerdasarkanId(idAkar);
-  const pohon = buatPohon(graphKampus, idAkar);
-
-  const wadahBelajar = document.getElementById("wadah-hasil-belajar");
-  const judulBelajar = document.getElementById("judul-hasil-belajar");
-  const isiBelajar = document.getElementById("isi-hasil-belajar");
-
-  judulBelajar.textContent =
-    "Struktur Tree dari BFS (akar: " + lokasiAkar.nama + "):";
-
-  if (pohon !== null) {
-    const barisPohon = susunTeksPohon(pohon, pohon.akar, "", true, true);
-    isiBelajar.textContent = barisPohon.join("\n");
-  } else {
-    isiBelajar.textContent = "Pohon gagal dibuat.";
-  }
-
-  wadahBelajar.hidden = false;
-}
-
 // Fungsi utama yang dijalankan otomatis setelah seluruh halaman selesai dimuat
 function mulaiAplikasi() {
   inisialisasiPeta();
@@ -842,15 +692,6 @@ function mulaiAplikasi() {
       ubahModeRute(this.value);
     });
   }
-
-  // Pasang event listener untuk ketiga tombol Mode Belajar
-  document.getElementById("tombol-bfs").addEventListener("click", function () {
-    jalankanAnimasiPenelusuran("BFS");
-  });
-  document.getElementById("tombol-dfs").addEventListener("click", function () {
-    jalankanAnimasiPenelusuran("DFS");
-  });
-  document.getElementById("tombol-pohon").addEventListener("click", tampilkanPohonBFS);
 
   perbaruiSemuaTampilan();
 }

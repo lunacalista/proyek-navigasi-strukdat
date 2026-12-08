@@ -1,8 +1,4 @@
-/* =========================================================
-   Variabel Warna Tema (Tema Ungu)
-   Cukup ubah nilai warna di :root ini jika ingin mengganti
-   tema warna seluruh aplikasi di kemudian hari.
-   ========================================================= */
+/*Warna Tema*/
 :root {
   --warna-tema-tua: #4c1d95;
   --warna-tema-utama: #7c3aed;
@@ -15,7 +11,7 @@
   --warna-garis-batas: #e5e7eb;
 }
 
-/* Reset dasar agar ukuran elemen konsisten di semua browser */
+/*Reset*/
 * {
   box-sizing: border-box;
   margin: 0;
@@ -28,7 +24,7 @@ body {
   background-color: var(--warna-latar);
 }
 
-/* Layout utama: panel kiri 380px + peta memenuhi sisa lebar layar */
+/*Layout utama*/
 .wadah-aplikasi {
   display: flex;
   height: 100vh;
@@ -36,7 +32,7 @@ body {
   overflow: hidden;
 }
 
-/* Panel kiri bisa di-scroll jika isi kartu melebihi tinggi layar */
+/*Panel kiri bisa di-scroll jika isi kartu melebihi tinggi layar*/
 .panel-kiri {
   width: 380px;
   min-width: 380px;
@@ -48,7 +44,7 @@ body {
   overflow-y: auto;
 }
 
-/* Header panel dengan gradasi ungu tua ke violet */
+/*Header panel dengan gradasi ungu tua ke violet*/
 .header-panel {
   background: linear-gradient(135deg, var(--warna-tema-tua), var(--warna-tema-utama));
   color: #ffffff;
@@ -73,7 +69,7 @@ body {
   gap: 14px;
 }
 
-/* Kartu putih bersudut membulat untuk setiap bagian panel */
+/*Kartu putih bersudut membulat untuk setiap bagian panel*/
 .kartu {
   background-color: var(--warna-kartu);
   border-radius: 12px;
@@ -125,7 +121,7 @@ body {
   border-radius: 8px;
 }
 
-/* Satu baris item lokasi (titik awal atau tujuan) di panel */
+/*Satu baris item lokasi (titik awal atau tujuan) di panel*/
 .item-lokasi {
   display: flex;
   align-items: center;
@@ -143,7 +139,7 @@ body {
   color: var(--warna-teks);
 }
 
-/* Lencana bulat "S" (hijau) dan nomor tujuan (oranye) di panel */
+/*Lencana bulat "S" (hijau) dan nomor tujuan (oranye) di panel*/
 .lencana-titik {
   width: 24px;
   height: 24px;
@@ -394,63 +390,6 @@ body {
   color: #e9d5ff;
 }
 
-/* =========================================================
-   Kartu Mode Belajar (BFS, DFS, dan Struktur Tree)
-   ========================================================= */
-.baris-tombol-belajar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tombol-belajar {
-  flex: 1;
-  min-width: 100px;
-  padding: 9px 10px;
-  border: 1px solid var(--warna-tema-border);
-  border-radius: 8px;
-  background-color: var(--warna-tema-muda);
-  color: var(--warna-tema-tua);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.tombol-belajar:hover {
-  background-color: var(--warna-tema-border);
-}
-
-.tombol-belajar.aktif {
-  background: linear-gradient(135deg, var(--warna-tema-tua), var(--warna-tema-utama));
-  border-color: var(--warna-tema-tua);
-  color: #ffffff;
-}
-
-.wadah-hasil-belajar {
-  margin-top: 12px;
-  padding: 12px;
-  background-color: #faf5ff;
-  border: 1px solid var(--warna-tema-border);
-  border-radius: 8px;
-}
-
-.judul-belajar {
-  display: block;
-  font-size: 0.84rem;
-  color: var(--warna-tema-tua);
-  margin-bottom: 8px;
-}
-
-.isi-belajar {
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 0.78rem;
-  line-height: 1.55;
-  color: var(--warna-teks);
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
 /* Tombol putar ulang animasi kendaraan di dalam kartu hasil rute */
 .tombol-animasi {
   width: 100%;
@@ -506,29 +445,21 @@ body {
   transform: scale(1.12);
 }
 
-/* Marker titik awal: lingkaran hijau dengan huruf "S" */
+/*Marker titik awal: lingkaran hijau dengan huruf "S"*/
 .marker-awal {
   width: 28px;
   height: 28px;
   background-color: #16a34a;
 }
 
-/* Marker titik tujuan: lingkaran oranye dengan angka urutan */
+/*Marker titik tujuan: lingkaran oranye dengan angka urutan*/
 .marker-tujuan {
   width: 28px;
   height: 28px;
   background-color: #f97316;
 }
 
-/* Marker Mode Belajar: menyala ungu terang (fuchsia) dengan nomor langkah */
-.marker-belajar {
-  width: 28px;
-  height: 28px;
-  background-color: #d946ef;
-  box-shadow: 0 0 0 5px rgba(217, 70, 239, 0.35), 0 2px 6px rgba(0, 0, 0, 0.35);
-}
-
-/* Marker kendaraan yang bergerak di sepanjang rute */
+/*Marker kendaraan yang bergerak di sepanjang rute*/
 .marker-kendaraan {
   width: 34px;
   height: 34px;
@@ -543,7 +474,7 @@ body {
   line-height: 1;
 }
 
-/* Tampilan responsif untuk layar HP: peta di atas, panel di bawah */
+/*Tampilan responsif untuk layar HP: peta di atas, panel di bawah*/
 @media (max-width: 768px) {
   .wadah-aplikasi {
     flex-direction: column-reverse;
@@ -587,10 +518,5 @@ body {
   .tombol-utama,
   .tombol-sekunder {
     padding: 11px 14px;
-  }
-
-  .tombol-belajar {
-    min-width: 90px;
-    font-size: 0.78rem;
   }
 }

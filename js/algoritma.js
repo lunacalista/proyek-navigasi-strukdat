@@ -69,6 +69,7 @@ function buatGraph(daftarLokasi, daftarJalan) {
 
 // 3. Breadth-First Search (BFS): menelusuri graph melebar lapis demi lapis.
 // Memakai Queue (antrian FIFO) dengan array biasa dan .shift() untuk mengambil depan.
+// Tidak dipakai di tampilan, disimpan sebagai bahan materi EAS (Graph/Tree/BFS/DFS).
 function bfs(graph, titikAwal) {
   // Jika titik awal tidak ada di graph, langsung kembalikan daftar kosong
   if (graph[titikAwal] === undefined) {
@@ -107,6 +108,7 @@ function bfs(graph, titikAwal) {
 
 // 4. Depth-First Search (DFS): menelusuri graph sedalam mungkin sebelum mundur (backtrack).
 // Menggunakan rekursi sehingga secara otomatis memanfaatkan call stack program.
+// Tidak dipakai di tampilan, disimpan sebagai bahan materi EAS (Graph/Tree/BFS/DFS).
 function dfs(graph, titikAwal) {
   if (graph[titikAwal] === undefined) {
     return [];
@@ -386,6 +388,7 @@ function ruteGreedy(graph, titikAwal, daftarTujuan) {
 // 9. Membangun struktur data TREE (Pohon) dari hasil penelusuran BFS.
 // Setiap simpul menyimpan id dirinya, id induk (parent), dan daftar anak (children).
 // Pohon ini merepresentasikan jalur terpendek berdasarkan jumlah lompatan dari akar.
+// Tidak dipakai di tampilan, disimpan sebagai bahan materi EAS (Graph/Tree/BFS/DFS).
 function buatPohon(graph, akar) {
   if (graph[akar] === undefined) {
     return null;
