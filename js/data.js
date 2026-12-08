@@ -6,9 +6,9 @@
 const KOORDINAT_TENGAH_ITS = [-7.2822, 112.7945];
 const ZOOM_AWAL_PETA = 16;
 
-// Daftar lokasi (node) di Kampus ITS Sukolilo.
+// Daftar lokasi (node) di Kampus ITS Sukolilo
 // Catatan penting: koordinat di bawah adalah perkiraan posisi relatif
-// dan perlu diverifikasi langsung lewat Google Maps / OpenStreetMap.
+// dan perlu diverifikasi langsung lewat Google Maps / OpenStreetMap
 const daftarLokasi = [
   { id: "gerbang", nama: "Gerbang Utama ITS (Bundaran ITS)", lat: -7.279545, lng: 112.790736 },
   { id: "graha", nama: "Graha Sepuluh Nopember", lat: -7.276757, lng: 112.7916019 },
