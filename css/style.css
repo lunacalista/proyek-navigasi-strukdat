@@ -105,6 +105,38 @@ body {
   color: var(--warna-tema-tua);
 }
 
+/* Tombol utama bertema gradasi ungu */
+.tombol-tema {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--warna-tema-tua), var(--warna-tema-utama));
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tombol-tema:hover {
+  opacity: 0.92;
+}
+
+/* Kotak teks untuk menampilkan hasil tes algoritma Tahap 2 */
+.kotak-hasil-tes {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #1e1b4b;
+  color: #ede9fe;
+  border-radius: 8px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 /* Peta memenuhi sisa layar di sebelah kanan */
 .wadah-peta {
   flex: 1;

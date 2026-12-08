@@ -25,20 +25,21 @@
       </header>
 
       <div class="isi-panel">
-        <!-- Kartu sementara untuk Tahap 1 sebelum fitur interaksi ditambahkan -->
+        <!-- Kartu sementara untuk menguji fungsi algoritma dasar di Tahap 2 -->
         <section class="kartu">
-          <h2>Peta Kampus ITS (Tahap 1)</h2>
+          <h2>Uji Algoritma Dasar (Tahap 2)</h2>
           <p class="teks-petunjuk">
-            Peta sudah menampilkan seluruh <strong>13 lokasi</strong> dan
-            <strong>jaringan jalan dua arah</strong> di Kampus ITS Sukolilo.
-          </p>
-          <p class="teks-petunjuk">
-            Arahkan kursor ke titik ungu pada peta untuk melihat nama lokasinya.
+            Graph dibentuk otomatis sebagai <strong>Adjacency List</strong> dengan
+            bobot jarak rumus <strong>Haversine</strong> (meter).
           </p>
           <div class="info-ringkas">
             <span>Total Lokasi: <strong id="jumlah-lokasi">0</strong></span>
             <span>Total Jalan: <strong id="jumlah-jalan">0</strong></span>
           </div>
+          <button id="tombol-tes-tahap2" class="tombol-tema" type="button">
+            Jalankan Tes Tahap 2
+          </button>
+          <pre id="hasil-tes-tahap2" class="kotak-hasil-tes" hidden></pre>
         </section>
       </div>
     </aside>
