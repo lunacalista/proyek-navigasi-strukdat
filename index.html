@@ -49,24 +49,55 @@
               <p class="teks-kosong">Belum ada tujuan (klik titik lain di peta)</p>
             </div>
           </div>
+        </section>
 
-          <!-- Pesan peringatan jika pengguna belum memilih titik awal atau tujuan -->
-          <p id="pesan-peringatan" class="pesan-peringatan" hidden></p>
+        <!-- Kartu 2: Memilih mode perhitungan rute -->
+        <section class="kartu">
+          <h2>2. Pilih cara menjalankan rute</h2>
+          <div class="daftar-mode">
+            <label class="kartu-mode aktif" id="label-mode-urutan">
+              <input
+                type="radio"
+                name="mode-rute"
+                value="urutan"
+                checked
+              >
+              <div class="isi-mode">
+                <strong>Sesuai Urutan</strong>
+                <span>Mengunjungi tujuan persis sesuai urutan yang Anda klik.</span>
+              </div>
+            </label>
 
-          <!-- Tombol Hitung Rute dan Reset -->
-          <div class="baris-tombol">
-            <button id="tombol-hitung" class="tombol-utama" type="button">
-              Hitung Rute
-            </button>
-            <button id="tombol-reset" class="tombol-sekunder" type="button">
-              Reset
-            </button>
+            <label class="kartu-mode" id="label-mode-greedy">
+              <input
+                type="radio"
+                name="mode-rute"
+                value="greedy"
+              >
+              <div class="isi-mode">
+                <strong>Otomatis (Greedy)</strong>
+                <span>Selalu menuju titik terdekat yang belum dikunjungi lewat jalan.</span>
+              </div>
+            </label>
           </div>
         </section>
 
-        <!-- Kartu Hasil Rute: tersembunyi sampai tombol Hitung Rute ditekan -->
+        <!-- Pesan peringatan jika pengguna belum memilih titik awal atau tujuan -->
+        <p id="pesan-peringatan" class="pesan-peringatan" hidden></p>
+
+        <!-- Tombol Hitung Rute dan Reset -->
+        <div class="baris-tombol">
+          <button id="tombol-hitung" class="tombol-utama" type="button">
+            Hitung Rute
+          </button>
+          <button id="tombol-reset" class="tombol-sekunder" type="button">
+            Reset
+          </button>
+        </div>
+
+        <!-- Kartu 3: Hasil Rute (tersembunyi sampai tombol Hitung Rute ditekan) -->
         <section id="kartu-hasil" class="kartu" hidden>
-          <h2>Hasil Rute</h2>
+          <h2>3. Hasil rute</h2>
 
           <!-- Urutan kunjungan dalam bentuk chip -->
           <div class="grup-pilihan">
@@ -80,10 +111,35 @@
             <div id="wadah-rincian-ruas" class="wadah-rincian-ruas"></div>
           </div>
 
-          <!-- Kotak gelap penampil total jarak tempuh -->
+          <!-- Kotak gelap penampil total jarak tempuh dan perbandingan -->
           <div class="kotak-total-jarak">
             <span class="label-total">Total Jarak Tempuh</span>
             <strong id="teks-total-jarak" class="angka-total">0 m</strong>
+            <p id="teks-perbandingan" class="teks-perbandingan"></p>
+          </div>
+        </section>
+
+        <!-- Kartu 4: Mode Belajar (BFS, DFS, dan Tree dari BFS) -->
+        <section class="kartu">
+          <h2>Mode Belajar</h2>
+          <p class="teks-petunjuk">
+            Amati cara kerja penelusuran graph dan pembentukan struktur
+            <strong>Tree</strong> dimulai dari Titik Awal (S) atau Gerbang Utama ITS.
+          </p>
+          <div class="baris-tombol-belajar">
+            <button id="tombol-bfs" class="tombol-belajar" type="button">
+              Jalankan BFS
+            </button>
+            <button id="tombol-dfs" class="tombol-belajar" type="button">
+              Jalankan DFS
+            </button>
+            <button id="tombol-pohon" class="tombol-belajar" type="button">
+              Tampilkan Pohon
+            </button>
+          </div>
+          <div id="wadah-hasil-belajar" class="wadah-hasil-belajar" hidden>
+            <strong id="judul-hasil-belajar" class="judul-belajar"></strong>
+            <pre id="isi-hasil-belajar" class="isi-belajar"></pre>
           </div>
         </section>
       </div>

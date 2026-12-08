@@ -314,3 +314,122 @@ function ruteSesuaiUrutan(graph, titikAwal, daftarTujuan) {
     total: totalJarak
   };
 }
+
+// 8. Mode Wajib 2: Rute Otomatis (Greedy / Nearest Neighbor).
+// Urutan input diabaikan. Dari posisi sekarang, algoritma selalu mencari
+// tujuan yang belum dikunjungi dengan jarak LEWAT JALAN (Dijkstra) paling dekat.
+function ruteGreedy(graph, titikAwal, daftarTujuan) {
+  // Salin isi daftarTujuan ke array baru agar daftarTujuan asli tidak ikut berubah
+  const sisaTujuan = [];
+  for (let i = 0; i < daftarTujuan.length; i++) {
+    sisaTujuan.push(daftarTujuan[i]);
+  }
+
+  const urutan = [titikAwal];
+  const daftarRuas = [];
+  let totalJarak = 0;
+  let posisiSekarang = titikAwal;
+
+  // Ulangi terus selama masih ada tujuan yang belum dikunjungi
+  while (sisaTujuan.length > 0) {
+    let indeksTerdekat = -1;
+    let hasilTerdekat = null;
+
+    // Bandingkan jarak lewat jalan (Dijkstra) dari posisiSekarang ke semua sisa tujuan
+    for (let i = 0; i < sisaTujuan.length; i++) {
+      const kandidatTujuan = sisaTujuan[i];
+      const hasilDijkstra = dijkstra(graph, posisiSekarang, kandidatTujuan);
+
+      // Simpan kandidat jika jaraknya valid dan lebih pendek dari kandidat terbaik sebelumnya
+      if (hasilDijkstra.jarak !== Infinity) {
+        if (hasilTerdekat === null || hasilDijkstra.jarak < hasilTerdekat.jarak) {
+          hasilTerdekat = hasilDijkstra;
+          indeksTerdekat = i;
+        }
+      }
+    }
+
+    // Jika tidak ada satupun tujuan tersisa yang bisa dijangkau, hentikan pencarian
+    if (indeksTerdekat === -1) {
+      return {
+        urutan: [],
+        ruas: [],
+        total: Infinity
+      };
+    }
+
+    const tujuanTerpilih = sisaTujuan[indeksTerdekat];
+
+    // Catat ruas perjalanan menuju tujuan terdekat yang terpilih
+    daftarRuas.push({
+      dari: posisiSekarang,
+      ke: tujuanTerpilih,
+      jarak: hasilTerdekat.jarak,
+      jalur: hasilTerdekat.jalur
+    });
+
+    totalJarak = totalJarak + hasilTerdekat.jarak;
+    urutan.push(tujuanTerpilih);
+
+    // Pindah ke tujuan yang baru dikunjungi, lalu hapus dari daftar sisa tujuan
+    posisiSekarang = tujuanTerpilih;
+    sisaTujuan.splice(indeksTerdekat, 1);
+  }
+
+  return {
+    urutan: urutan,
+    ruas: daftarRuas,
+    total: totalJarak
+  };
+}
+
+// 9. Membangun struktur data TREE (Pohon) dari hasil penelusuran BFS.
+// Setiap simpul menyimpan id dirinya, id induk (parent), dan daftar anak (children).
+// Pohon ini merepresentasikan jalur terpendek berdasarkan jumlah lompatan dari akar.
+function buatPohon(graph, akar) {
+  if (graph[akar] === undefined) {
+    return null;
+  }
+
+  const pohonNode = {};
+  const antrian = [];
+  const sudahDikunjungi = {};
+
+  // Simpul akar tidak punya induk (induk = null)
+  pohonNode[akar] = {
+    id: akar,
+    induk: null,
+    anak: []
+  };
+  sudahDikunjungi[akar] = true;
+  antrian.push(akar);
+
+  // Gunakan Queue BFS agar simpul dibentuk lapis demi lapis dari akar ke daun
+  while (antrian.length > 0) {
+    const idInduk = antrian.shift();
+    const daftarTetangga = graph[idInduk];
+
+    for (let i = 0; i < daftarTetangga.length; i++) {
+      const idTetangga = daftarTetangga[i].ke;
+
+      // Tetangga yang baru pertama kali ditemukan menjadi "anak" dari idInduk
+      if (sudahDikunjungi[idTetangga] !== true) {
+        sudahDikunjungi[idTetangga] = true;
+
+        pohonNode[idTetangga] = {
+          id: idTetangga,
+          induk: idInduk,
+          anak: []
+        };
+        pohonNode[idInduk].anak.push(idTetangga);
+
+        antrian.push(idTetangga);
+      }
+    }
+  }
+
+  return {
+    akar: akar,
+    node: pohonNode
+  };
+}

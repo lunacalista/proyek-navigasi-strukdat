@@ -185,7 +185,54 @@ body {
 .baris-tombol {
   display: flex;
   gap: 8px;
-  margin-top: 8px;
+}
+
+/* =========================================================
+   Kartu Pilihan Mode Rute (Radio berbentuk kartu)
+   ========================================================= */
+.daftar-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kartu-mode {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--warna-garis-batas);
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.kartu-mode input[type="radio"] {
+  margin-top: 3px;
+  accent-color: var(--warna-tema-utama);
+  cursor: pointer;
+}
+
+.kartu-mode.aktif {
+  border-color: var(--warna-tema-utama);
+  background-color: var(--warna-latar);
+}
+
+.isi-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.isi-mode strong {
+  font-size: 0.9rem;
+  color: var(--warna-teks);
+}
+
+.isi-mode span {
+  font-size: 0.78rem;
+  color: var(--warna-teks-redup);
+  line-height: 1.4;
 }
 
 /* Pesan peringatan validasi pilihan */
@@ -337,6 +384,65 @@ body {
   font-weight: 700;
 }
 
+.teks-perbandingan {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #e9d5ff;
+}
+
+/* =========================================================
+   Kartu Mode Belajar (BFS, DFS, dan Struktur Tree)
+   ========================================================= */
+.baris-tombol-belajar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tombol-belajar {
+  flex: 1;
+  min-width: 100px;
+  padding: 8px 10px;
+  border: 1px solid var(--warna-tema-border);
+  border-radius: 8px;
+  background-color: var(--warna-tema-muda);
+  color: var(--warna-tema-tua);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tombol-belajar:hover {
+  background-color: var(--warna-tema-border);
+}
+
+.wadah-hasil-belajar {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #faf5ff;
+  border: 1px solid var(--warna-tema-border);
+  border-radius: 8px;
+}
+
+.judul-belajar {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--warna-tema-tua);
+  margin-bottom: 8px;
+}
+
+.isi-belajar {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--warna-teks);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 .info-ringkas {
   display: flex;
   justify-content: space-between;
@@ -423,6 +529,14 @@ body {
   width: 28px;
   height: 28px;
   background-color: #f97316;
+}
+
+/* Marker Mode Belajar: menyala ungu terang (fuchsia) dengan nomor langkah */
+.marker-belajar {
+  width: 28px;
+  height: 28px;
+  background-color: #d946ef;
+  box-shadow: 0 0 0 5px rgba(217, 70, 239, 0.35), 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 /* Tampilan responsif untuk layar HP: peta di atas, panel di bawah */

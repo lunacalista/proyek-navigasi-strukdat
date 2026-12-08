@@ -27,9 +27,13 @@ const petaMarker = {};
 // State pilihan pengguna: satu titik awal dan daftar tujuan berurutan
 let titikAwal = null;
 let daftarTujuan = [];
+let modeTerpilih = "urutan";
 
 // Menyimpan urutan kunjungan hasil perhitungan rute terakhir (null jika belum dihitung)
 let urutanHasilTerakhir = null;
+
+// Menyimpan ID timer animasi Mode Belajar agar bisa dihentikan sebelum animasi baru
+let timerAnimasiBelajar = null;
 
 // Fungsi bantu untuk mencari objek lokasi berdasarkan id-nya.
 // Pakai loop for biasa agar mirip perulangan di C++ atau Python.
@@ -127,8 +131,17 @@ function gambarSemuaMarker() {
   }
 }
 
+// Menghentikan animasi penelusuran BFS/DFS jika sedang berjalan
+function hentikanAnimasiBelajar() {
+  if (timerAnimasiBelajar !== null) {
+    clearInterval(timerAnimasiBelajar);
+    timerAnimasiBelajar = null;
+  }
+}
+
 // Menghapus garis rute lama dan menyembunyikan kartu hasil setiap kali pilihan berubah
 function bersihkanHasilRute() {
+  hentikanAnimasiBelajar();
   urutanHasilTerakhir = null;
   if (grupGarisRute !== null) {
     grupGarisRute.clearLayers();
@@ -359,11 +372,68 @@ function gambarRuteDiPeta(daftarRuas) {
   }
 }
 
+// Mengganti mode perhitungan rute dan memperbarui border aktif kartu mode
+function ubahModeRute(modeBaru) {
+  modeTerpilih = modeBaru;
+
+  const labelUrutan = document.getElementById("label-mode-urutan");
+  const labelGreedy = document.getElementById("label-mode-greedy");
+
+  if (modeBaru === "urutan") {
+    labelUrutan.classList.add("aktif");
+    labelGreedy.classList.remove("aktif");
+  } else {
+    labelUrutan.classList.remove("aktif");
+    labelGreedy.classList.add("aktif");
+  }
+
+  bersihkanHasilRute();
+  perbaruiMarkerDiPeta();
+}
+
+// Membuat satu kalimat perbandingan antara mode yang dipilih dan mode pembanding
+function buatKalimatPerbandingan(totalAktif, totalPembanding, namaModePembanding) {
+  const selisih = totalPembanding - totalAktif;
+
+  if (selisih > 0) {
+    return (
+      "Lebih hemat " +
+      selisih +
+      " m dibanding mode " +
+      namaModePembanding +
+      " (" +
+      totalPembanding +
+      " m)."
+    );
+  }
+
+  if (selisih < 0) {
+    return (
+      "Lebih jauh " +
+      Math.abs(selisih) +
+      " m dibanding mode " +
+      namaModePembanding +
+      " (" +
+      totalPembanding +
+      " m)."
+    );
+  }
+
+  return (
+    "Total jaraknya sama persis dengan mode " +
+    namaModePembanding +
+    " (" +
+    totalPembanding +
+    " m)."
+  );
+}
+
 // Menampilkan chip urutan, rincian jarak tiap ruas, dan total jarak pada Kartu Hasil
-function tampilkanPanelHasilRute(hasilRute) {
+function tampilkanPanelHasilRute(hasilRute, kalimatPerbandingan) {
   const wadahChip = document.getElementById("wadah-chip-urutan");
   const wadahRuas = document.getElementById("wadah-rincian-ruas");
   const teksTotal = document.getElementById("teks-total-jarak");
+  const teksPerbandingan = document.getElementById("teks-perbandingan");
 
   wadahChip.innerHTML = "";
   wadahRuas.innerHTML = "";
@@ -439,8 +509,9 @@ function tampilkanPanelHasilRute(hasilRute) {
     wadahRuas.appendChild(kartuRuas);
   }
 
-  // 3. Tampilkan total jarak di kotak gelap
+  // 3. Tampilkan total jarak dan kalimat perbandingan di kotak gelap
   teksTotal.textContent = hasilRute.total + " m";
+  teksPerbandingan.textContent = kalimatPerbandingan;
 
   // Munculkan kartu hasil rute
   document.getElementById("kartu-hasil").hidden = false;
@@ -466,12 +537,145 @@ function tanganiHitungRute() {
     return;
   }
 
-  const hasilRute = ruteSesuaiUrutan(graphKampus, titikAwal, daftarTujuan);
+  // Hitung kedua mode sekaligus agar total jaraknya bisa langsung dibandingkan
+  const hasilUrutan = ruteSesuaiUrutan(graphKampus, titikAwal, daftarTujuan);
+  const hasilGreedy = ruteGreedy(graphKampus, titikAwal, daftarTujuan);
+
+  const hasilRute =
+    modeTerpilih === "urutan" ? hasilUrutan : hasilGreedy;
+
+  const kalimatPerbandingan =
+    modeTerpilih === "urutan"
+      ? buatKalimatPerbandingan(
+          hasilUrutan.total,
+          hasilGreedy.total,
+          "Otomatis (Greedy)"
+        )
+      : buatKalimatPerbandingan(
+          hasilGreedy.total,
+          hasilUrutan.total,
+          "Sesuai Urutan"
+        );
 
   urutanHasilTerakhir = hasilRute.urutan;
   perbaruiMarkerDiPeta();
   gambarRuteDiPeta(hasilRute.ruas);
-  tampilkanPanelHasilRute(hasilRute);
+  tampilkanPanelHasilRute(hasilRute, kalimatPerbandingan);
+}
+
+// Menentukan titik awal untuk Mode Belajar: pakai titikAwal jika ada, atau default "gerbang"
+function ambilAkarModeBelajar() {
+  if (titikAwal !== null) {
+    return titikAwal;
+  }
+  return "gerbang";
+}
+
+// Menyalakan marker satu per satu dengan nomor langkah sesuai urutan BFS atau DFS
+function jalankanAnimasiPenelusuran(jenisAlgoritma) {
+  hentikanAnimasiBelajar();
+  perbaruiMarkerDiPeta();
+
+  const idMulai = ambilAkarModeBelajar();
+  const lokasiMulai = cariLokasiBerdasarkanId(idMulai);
+
+  const urutanKunjungan =
+    jenisAlgoritma === "BFS"
+      ? bfs(graphKampus, idMulai)
+      : dfs(graphKampus, idMulai);
+
+  const wadahBelajar = document.getElementById("wadah-hasil-belajar");
+  const judulBelajar = document.getElementById("judul-hasil-belajar");
+  const isiBelajar = document.getElementById("isi-hasil-belajar");
+
+  judulBelajar.textContent =
+    "Urutan " + jenisAlgoritma + " (mulai dari " + lokasiMulai.nama + "):";
+  isiBelajar.textContent = "Memulai penelusuran...";
+  wadahBelajar.hidden = false;
+
+  const barisTeksUrutan = [];
+  let langkah = 0;
+
+  // Jalankan satu langkah penelusuran setiap 450 milidetik
+  timerAnimasiBelajar = setInterval(function () {
+    if (langkah >= urutanKunjungan.length) {
+      hentikanAnimasiBelajar();
+      return;
+    }
+
+    const idNode = urutanKunjungan[langkah];
+    const nomorLangkah = langkah + 1;
+    const lokasi = cariLokasiBerdasarkanId(idNode);
+
+    // Nyalakan marker menjadi ungu terang bernomor langkah
+    petaMarker[idNode].setIcon(
+      buatIkonMarker("marker-belajar", String(nomorLangkah), 28)
+    );
+
+    // Tambahkan nama lokasi ke daftar teks urutan di panel
+    barisTeksUrutan.push(nomorLangkah + ". " + lokasi.nama);
+    isiBelajar.textContent = barisTeksUrutan.join("\n");
+
+    langkah = langkah + 1;
+  }, 450);
+}
+
+// Menyusun teks pohon berindentasi secara rekursif dari struktur pohon buatPohon()
+function susunTeksPohon(pohon, idNode, awalan, apakahTerakhir, apakahAkar) {
+  const simpul = pohon.node[idNode];
+  const lokasi = cariLokasiBerdasarkanId(idNode);
+  const daftarBaris = [];
+
+  if (apakahAkar === true) {
+    daftarBaris.push(lokasi.nama + " (akar)");
+  } else {
+    const cabang = apakahTerakhir === true ? "└── " : "├── ";
+    daftarBaris.push(awalan + cabang + lokasi.nama);
+  }
+
+  // Hitung indentasi untuk anak-anak dari simpul ini
+  let awalanAnak = awalan;
+  if (apakahAkar === false) {
+    awalanAnak = awalan + (apakahTerakhir === true ? "    " : "│   ");
+  }
+
+  for (let i = 0; i < simpul.anak.length; i++) {
+    const idAnak = simpul.anak[i];
+    const anakTerakhir = i === simpul.anak.length - 1;
+    const barisAnak = susunTeksPohon(pohon, idAnak, awalanAnak, anakTerakhir, false);
+
+    for (let j = 0; j < barisAnak.length; j++) {
+      daftarBaris.push(barisAnak[j]);
+    }
+  }
+
+  return daftarBaris;
+}
+
+// Membangun Tree dari hasil BFS lalu menampilkannya sebagai pohon berindentasi
+function tampilkanPohonBFS() {
+  hentikanAnimasiBelajar();
+  perbaruiMarkerDiPeta();
+
+  const idAkar = ambilAkarModeBelajar();
+  const lokasiAkar = cariLokasiBerdasarkanId(idAkar);
+  const pohon = buatPohon(graphKampus, idAkar);
+
+  const wadahBelajar = document.getElementById("wadah-hasil-belajar");
+  const judulBelajar = document.getElementById("judul-hasil-belajar");
+  const isiBelajar = document.getElementById("isi-hasil-belajar");
+
+  judulBelajar.textContent =
+    "Struktur Tree dari BFS (akar: " + lokasiAkar.nama + "):";
+
+  if (pohon !== null) {
+    const barisPohon = susunTeksPohon(pohon, pohon.akar, "", true, true);
+    isiBelajar.textContent = barisPohon.join("\n");
+  } else {
+    isiBelajar.textContent = "Pohon gagal dibuat.";
+  }
+
+  wadahBelajar.hidden = false;
 }
 
 // Fungsi utama yang dijalankan otomatis setelah seluruh halaman selesai dimuat
@@ -488,6 +692,23 @@ function mulaiAplikasi() {
 
   tombolHitung.addEventListener("click", tanganiHitungRute);
   tombolReset.addEventListener("click", resetSemuaPilihan);
+
+  // Pasang event listener untuk kedua radio pilihan mode rute
+  const daftarRadioMode = document.querySelectorAll('input[name="mode-rute"]');
+  for (let i = 0; i < daftarRadioMode.length; i++) {
+    daftarRadioMode[i].addEventListener("change", function () {
+      ubahModeRute(this.value);
+    });
+  }
+
+  // Pasang event listener untuk ketiga tombol Mode Belajar
+  document.getElementById("tombol-bfs").addEventListener("click", function () {
+    jalankanAnimasiPenelusuran("BFS");
+  });
+  document.getElementById("tombol-dfs").addEventListener("click", function () {
+    jalankanAnimasiPenelusuran("DFS");
+  });
+  document.getElementById("tombol-pohon").addEventListener("click", tampilkanPohonBFS);
 
   perbaruiSemuaTampilan();
 }
