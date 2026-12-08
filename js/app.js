@@ -92,51 +92,34 @@ function tampilkanInfoRingkas() {
   elemenJumlahJalan.textContent = daftarJalan.length;
 }
 
-// Menjalankan pengujian fungsi Tahap 2 dan menampilkan hasilnya di panel + console
-function jalankanTesTahap2() {
-  const awalUji = "gerbang";
-  const urutanBFS = bfs(graphKampus, awalUji);
-  const urutanDFS = dfs(graphKampus, awalUji);
+// Menjalankan pengujian fungsi Dijkstra (Tahap 3) dan menampilkan hasilnya
+function jalankanTesTahap3() {
+  const ruteUji1 = dijkstra(graphKampus, "gerbang", "perpus");
+  const ruteUji2 = dijkstra(graphKampus, "masjid", "informatika");
+  const ruteUji3 = dijkstra(graphKampus, "gerbang", "tower2");
 
-  // Ambil seluruh id lokasi lain untuk mengecek apakah semuanya terhubung
-  const semuaIdTujuan = [];
-  for (let i = 0; i < daftarLokasi.length; i++) {
-    semuaIdTujuan.push(daftarLokasi[i].id);
-  }
-  const statusTerhubung = semuaTerhubung(graphKampus, awalUji, semuaIdTujuan);
-
-  // Contoh jarak garis lurus (Haversine) dua pasang lokasi
-  const jarakGerbangGraha = hitungJarakMeter(
-    cariLokasiBerdasarkanId("gerbang"),
-    cariLokasiBerdasarkanId("graha")
-  );
-  const jarakTower = hitungJarakMeter(
-    cariLokasiBerdasarkanId("tower1"),
-    cariLokasiBerdasarkanId("tower2")
-  );
-
-  // Susun teks ringkasan hasil tes
   const barisHasil = [
-    "1. Adjacency List berhasil dibuat (" + Object.keys(graphKampus).length + " node)",
-    "2. Haversine Gerbang <-> Graha : " + jarakGerbangGraha + " m",
-    "   Haversine Tower 1 <-> Tower 2: " + jarakTower + " m",
-    "3. BFS dari '" + awalUji + "':",
-    "   " + urutanBFS.join(" -> "),
-    "4. DFS dari '" + awalUji + "':",
-    "   " + urutanDFS.join(" -> "),
-    "5. semuaTerhubung(13 lokasi): " + statusTerhubung
+    "1. Gerbang -> Perpus:",
+    "   Jalur : " + ruteUji1.jalur.join(" -> "),
+    "   Jarak : " + ruteUji1.jarak + " meter",
+    "",
+    "2. Masjid -> Informatika:",
+    "   Jalur : " + ruteUji2.jalur.join(" -> "),
+    "   Jarak : " + ruteUji2.jarak + " meter",
+    "",
+    "3. Gerbang -> Tower 2:",
+    "   Jalur : " + ruteUji3.jalur.join(" -> "),
+    "   Jarak : " + ruteUji3.jarak + " meter"
   ];
 
-  const kotakHasil = document.getElementById("hasil-tes-tahap2");
+  const kotakHasil = document.getElementById("hasil-tes-tahap3");
   kotakHasil.textContent = barisHasil.join("\n");
   kotakHasil.hidden = false;
 
-  // Cetak juga ke Developer Console agar mudah diperiksa strukturnya
-  console.log("=== HASIL TES TAHAP 2 ===");
-  console.log("Graph (Adjacency List):", graphKampus);
-  console.log("BFS dari gerbang:", urutanBFS);
-  console.log("DFS dari gerbang:", urutanDFS);
-  console.log("Semua terhubung:", statusTerhubung);
+  console.log("=== HASIL TES DIJKSTRA (TAHAP 3) ===");
+  console.log("Gerbang -> Perpus:", ruteUji1);
+  console.log("Masjid -> Informatika:", ruteUji2);
+  console.log("Gerbang -> Tower 2:", ruteUji3);
 }
 
 // Fungsi utama yang dijalankan otomatis setelah seluruh halaman selesai dimuat
@@ -149,8 +132,8 @@ function mulaiAplikasi() {
   // Bangun graph di awal agar siap dipakai algoritma dan bisa diinspeksi lewat Console
   graphKampus = buatGraph(daftarLokasi, daftarJalan);
 
-  const tombolTes = document.getElementById("tombol-tes-tahap2");
-  tombolTes.addEventListener("click", jalankanTesTahap2);
+  const tombolTes = document.getElementById("tombol-tes-tahap3");
+  tombolTes.addEventListener("click", jalankanTesTahap3);
 }
 
 // Jalankan mulaiAplikasi saat browser selesai membaca seluruh HTML

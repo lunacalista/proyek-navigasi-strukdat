@@ -167,3 +167,104 @@ function semuaTerhubung(graph, titikAwal, daftarTujuan) {
 
   return true;
 }
+
+// 6. Algoritma Dijkstra versi sederhana (mencari minimum dengan loop for biasa, tanpa heap).
+// Mengembalikan objek { jarak, jalur } untuk rute terpendek dari asal ke tujuan.
+function dijkstra(graph, asal, tujuan) {
+  // Validasi awal: pastikan node asal dan tujuan ada di dalam graph
+  if (graph[asal] === undefined || graph[tujuan] === undefined) {
+    return { jarak: Infinity, jalur: [] };
+  }
+
+  // Jika titik asal sama dengan tujuan, jaraknya 0 dan jalurnya hanya titik itu sendiri
+  if (asal === tujuan) {
+    return { jarak: 0, jalur: [asal] };
+  }
+
+  const daftarSemuaNode = Object.keys(graph);
+  const jarakTerpendek = {};
+  const sebelumnya = {};
+  const sudahDiproses = {};
+
+  // Langkah 1: Inisialisasi semua jarak awal menjadi Infinity (belum diketahui jalurnya)
+  // dan catatan node sebelumnya menjadi null
+  for (let i = 0; i < daftarSemuaNode.length; i++) {
+    const idNode = daftarSemuaNode[i];
+    jarakTerpendek[idNode] = Infinity;
+    sebelumnya[idNode] = null;
+    sudahDiproses[idNode] = false;
+  }
+
+  // Jarak dari titik asal ke dirinya sendiri pasti 0
+  jarakTerpendek[asal] = 0;
+
+  // Langkah 2: Proses setiap node satu per satu, selalu pilih yang jaraknya paling kecil
+  for (let langkah = 0; langkah < daftarSemuaNode.length; langkah++) {
+    let nodeTerkecil = null;
+    let nilaiTerkecil = Infinity;
+
+    // Cari node yang belum diproses dan punya jarak sementara paling kecil
+    for (let i = 0; i < daftarSemuaNode.length; i++) {
+      const idNode = daftarSemuaNode[i];
+      if (sudahDiproses[idNode] === false && jarakTerpendek[idNode] < nilaiTerkecil) {
+        nilaiTerkecil = jarakTerpendek[idNode];
+        nodeTerkecil = idNode;
+      }
+    }
+
+    // Jika tidak ada lagi node yang bisa dijangkau, hentikan pencarian
+    if (nodeTerkecil === null || nilaiTerkecil === Infinity) {
+      break;
+    }
+
+    // Karena nodeTerkecil adalah yang paling dekat, jaraknya sudah pasti final.
+    // Jika itu node tujuan, kita tidak perlu memproses sisa node lainnya.
+    if (nodeTerkecil === tujuan) {
+      break;
+    }
+
+    // Tandai node ini selesai diproses agar tidak dipilih lagi di putaran berikutnya
+    sudahDiproses[nodeTerkecil] = true;
+
+    // Langkah 3 (Relaxation): cek semua tetangga apakah lebih cepat lewat nodeTerkecil
+    const daftarTetangga = graph[nodeTerkecil];
+    for (let i = 0; i < daftarTetangga.length; i++) {
+      const tetangga = daftarTetangga[i];
+      const idTetangga = tetangga.ke;
+
+      if (sudahDiproses[idTetangga] === false) {
+        const jarakBaru = jarakTerpendek[nodeTerkecil] + tetangga.jarak;
+
+        // Jika rute lewat nodeTerkecil lebih pendek dari catatan lama, perbarui!
+        if (jarakBaru < jarakTerpendek[idTetangga]) {
+          jarakTerpendek[idTetangga] = jarakBaru;
+          sebelumnya[idTetangga] = nodeTerkecil;
+        }
+      }
+    }
+  }
+
+  // Jika tujuan tetap Infinity, artinya tidak ada jalan yang menghubungkan asal dan tujuan
+  if (jarakTerpendek[tujuan] === Infinity) {
+    return { jarak: Infinity, jalur: [] };
+  }
+
+  // Langkah 4: Susun jalur secara mundur dari tujuan ke asal lewat catatan "sebelumnya"
+  const jalurTerbalik = [];
+  let nodeJejak = tujuan;
+  while (nodeJejak !== null) {
+    jalurTerbalik.push(nodeJejak);
+    nodeJejak = sebelumnya[nodeJejak];
+  }
+
+  // Balik urutannya agar menjadi urutan maju: dari asal ke tujuan
+  const jalur = [];
+  for (let i = jalurTerbalik.length - 1; i >= 0; i--) {
+    jalur.push(jalurTerbalik[i]);
+  }
+
+  return {
+    jarak: jarakTerpendek[tujuan],
+    jalur: jalur
+  };
+}
