@@ -50,11 +50,40 @@
             </div>
           </div>
 
-          <!-- Tombol Reset untuk mengosongkan semua pilihan -->
+          <!-- Pesan peringatan jika pengguna belum memilih titik awal atau tujuan -->
+          <p id="pesan-peringatan" class="pesan-peringatan" hidden></p>
+
+          <!-- Tombol Hitung Rute dan Reset -->
           <div class="baris-tombol">
+            <button id="tombol-hitung" class="tombol-utama" type="button">
+              Hitung Rute
+            </button>
             <button id="tombol-reset" class="tombol-sekunder" type="button">
               Reset
             </button>
+          </div>
+        </section>
+
+        <!-- Kartu Hasil Rute: tersembunyi sampai tombol Hitung Rute ditekan -->
+        <section id="kartu-hasil" class="kartu" hidden>
+          <h2>Hasil Rute</h2>
+
+          <!-- Urutan kunjungan dalam bentuk chip -->
+          <div class="grup-pilihan">
+            <span class="label-grup">Urutan Kunjungan</span>
+            <div id="wadah-chip-urutan" class="wadah-chip"></div>
+          </div>
+
+          <!-- Rincian jarak dan jalur tiap ruas perjalanan -->
+          <div class="grup-pilihan">
+            <span class="label-grup">Rincian Tiap Ruas</span>
+            <div id="wadah-rincian-ruas" class="wadah-rincian-ruas"></div>
+          </div>
+
+          <!-- Kotak gelap penampil total jarak tempuh -->
+          <div class="kotak-total-jarak">
+            <span class="label-total">Total Jarak Tempuh</span>
+            <strong id="teks-total-jarak" class="angka-total">0 m</strong>
           </div>
         </section>
       </div>

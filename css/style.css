@@ -185,7 +185,35 @@ body {
 .baris-tombol {
   display: flex;
   gap: 8px;
-  margin-top: 6px;
+  margin-top: 8px;
+}
+
+/* Pesan peringatan validasi pilihan */
+.pesan-peringatan {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.84rem;
+}
+
+/* Tombol utama (Hitung Rute) dengan gradasi warna tema ungu */
+.tombol-utama {
+  flex: 2;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--warna-tema-tua), var(--warna-tema-utama));
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tombol-utama:hover {
+  opacity: 0.92;
 }
 
 /* Tombol sekunder (Reset) dengan border netral */
@@ -203,6 +231,110 @@ body {
 
 .tombol-sekunder:hover {
   background-color: #f3f4f6;
+}
+
+/* =========================================================
+   Kartu Hasil Rute (Chip urutan, rincian ruas, kotak total)
+   ========================================================= */
+.wadah-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip-lokasi {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  background-color: var(--warna-latar);
+  border: 1px solid var(--warna-tema-border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--warna-teks);
+}
+
+.chip-lencana {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panah-chip {
+  color: var(--warna-tema-utama);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.wadah-rincian-ruas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kartu-ruas {
+  padding: 10px 12px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid var(--warna-garis-batas);
+  border-left: 5px solid var(--warna-tema-utama);
+}
+
+.kepala-ruas {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.judul-ruas {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--warna-teks);
+}
+
+.jarak-ruas {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--warna-tema-tua);
+  white-space: nowrap;
+}
+
+.jalur-ruas {
+  font-size: 0.78rem;
+  color: var(--warna-teks-redup);
+  line-height: 1.4;
+}
+
+.kotak-total-jarak {
+  background: linear-gradient(135deg, #1e1b4b, var(--warna-tema-tua));
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label-total {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+}
+
+.angka-total {
+  font-size: 1.65rem;
+  font-weight: 700;
 }
 
 .info-ringkas {

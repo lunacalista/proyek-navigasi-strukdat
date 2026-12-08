@@ -268,3 +268,49 @@ function dijkstra(graph, asal, tujuan) {
     jalur: jalur
   };
 }
+
+// 7. Mode Wajib 1: Rute Sesuai Urutan.
+// Tujuan dikunjungi persis sesuai urutan daftarTujuan yang dipilih pengguna.
+// Setiap perpindahan antar titik dicari jalur terpendeknya memakai Dijkstra.
+function ruteSesuaiUrutan(graph, titikAwal, daftarTujuan) {
+  const urutan = [titikAwal];
+  const daftarRuas = [];
+  let totalJarak = 0;
+
+  let posisiSekarang = titikAwal;
+
+  // Kunjungi satu per satu tujuan secara berurutan dari indeks 0 sampai akhir
+  for (let i = 0; i < daftarTujuan.length; i++) {
+    const tujuanBerikutnya = daftarTujuan[i];
+    const hasilDijkstra = dijkstra(graph, posisiSekarang, tujuanBerikutnya);
+
+    // Jika ada salah satu ruas yang tidak bisa ditempuh, hentikan perhitungan
+    if (hasilDijkstra.jarak === Infinity) {
+      return {
+        urutan: [],
+        ruas: [],
+        total: Infinity
+      };
+    }
+
+    // Simpan rincian ruas perjalanan ini untuk digambar di peta dan ditampilkan di panel
+    daftarRuas.push({
+      dari: posisiSekarang,
+      ke: tujuanBerikutnya,
+      jarak: hasilDijkstra.jarak,
+      jalur: hasilDijkstra.jalur
+    });
+
+    totalJarak = totalJarak + hasilDijkstra.jarak;
+    urutan.push(tujuanBerikutnya);
+
+    // Posisi sekarang berpindah ke tujuan yang baru saja dicapai untuk ruas berikutnya
+    posisiSekarang = tujuanBerikutnya;
+  }
+
+  return {
+    urutan: urutan,
+    ruas: daftarRuas,
+    total: totalJarak
+  };
+}
