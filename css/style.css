@@ -88,10 +88,121 @@ body {
 }
 
 .teks-petunjuk {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--warna-teks-redup);
   line-height: 1.5;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.grup-pilihan {
+  margin-bottom: 12px;
+}
+
+.label-grup {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--warna-tema-tua);
+  margin-bottom: 6px;
+}
+
+.daftar-pilihan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.teks-kosong {
+  font-size: 0.84rem;
+  color: var(--warna-teks-redup);
+  font-style: italic;
+  padding: 8px 10px;
+  background-color: #f9fafb;
+  border: 1px dashed var(--warna-garis-batas);
+  border-radius: 8px;
+}
+
+/* Satu baris item lokasi (titik awal atau tujuan) di panel */
+.item-lokasi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background-color: var(--warna-latar);
+  border: 1px solid var(--warna-tema-border);
+  border-radius: 8px;
+}
+
+.nama-item-lokasi {
+  flex: 1;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--warna-teks);
+}
+
+/* Lencana bulat "S" (hijau) dan nomor tujuan (oranye) di panel */
+.lencana-titik {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lencana-awal {
+  background-color: #16a34a;
+}
+
+.lencana-tujuan {
+  background-color: #f97316;
+}
+
+/* Tombol silang (×) untuk menghapus satu lokasi */
+.tombol-hapus {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--warna-teks-redup);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tombol-hapus:hover {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.baris-tombol {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Tombol sekunder (Reset) dengan border netral */
+.tombol-sekunder {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--warna-garis-batas);
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: var(--warna-teks);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tombol-sekunder:hover {
+  background-color: #f3f4f6;
 }
 
 .info-ringkas {
@@ -160,6 +271,26 @@ body {
   border: 3px solid #ffffff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* Marker titik awal: lingkaran hijau dengan huruf "S" */
+.marker-awal {
+  width: 28px;
+  height: 28px;
+  background-color: #16a34a;
+}
+
+/* Marker titik tujuan: lingkaran oranye dengan angka urutan */
+.marker-tujuan {
+  width: 28px;
+  height: 28px;
+  background-color: #f97316;
 }
 
 /* Tampilan responsif untuk layar HP: peta di atas, panel di bawah */

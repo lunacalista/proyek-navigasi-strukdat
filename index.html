@@ -25,21 +25,37 @@
       </header>
 
       <div class="isi-panel">
-        <!-- Kartu sementara untuk menguji algoritma Dijkstra di Tahap 3 -->
+        <!-- Kartu 1: Menampilkan titik awal dan daftar tujuan yang dipilih dari peta -->
         <section class="kartu">
-          <h2>Uji Algoritma Dijkstra (Tahap 3)</h2>
+          <h2>1. Pilih titik di peta</h2>
           <p class="teks-petunjuk">
-            Algoritma <strong>Dijkstra</strong> mencari jalur terpendek berdasarkan
-            total bobot jarak jalan (meter), bukan sekadar jumlah lompatan.
+            Klik marker pertama untuk <strong>Titik Awal (S)</strong>, lalu klik
+            marker berikutnya untuk menambah <strong>Tujuan</strong>. Klik ulang
+            marker untuk membatalkan.
           </p>
-          <div class="info-ringkas">
-            <span>Total Lokasi: <strong id="jumlah-lokasi">0</strong></span>
-            <span>Total Jalan: <strong id="jumlah-jalan">0</strong></span>
+
+          <!-- Bagian Titik Awal -->
+          <div class="grup-pilihan">
+            <span class="label-grup">Titik Awal</span>
+            <div id="wadah-titik-awal" class="daftar-pilihan">
+              <p class="teks-kosong">Belum dipilih (klik titik di peta)</p>
+            </div>
           </div>
-          <button id="tombol-tes-tahap3" class="tombol-tema" type="button">
-            Jalankan Tes Dijkstra
-          </button>
-          <pre id="hasil-tes-tahap3" class="kotak-hasil-tes" hidden></pre>
+
+          <!-- Bagian Daftar Tujuan -->
+          <div class="grup-pilihan">
+            <span class="label-grup">Daftar Tujuan</span>
+            <div id="wadah-daftar-tujuan" class="daftar-pilihan">
+              <p class="teks-kosong">Belum ada tujuan (klik titik lain di peta)</p>
+            </div>
+          </div>
+
+          <!-- Tombol Reset untuk mengosongkan semua pilihan -->
+          <div class="baris-tombol">
+            <button id="tombol-reset" class="tombol-sekunder" type="button">
+              Reset
+            </button>
+          </div>
         </section>
       </div>
     </aside>
