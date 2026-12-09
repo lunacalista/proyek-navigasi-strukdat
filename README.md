@@ -101,7 +101,7 @@ Mengabaikan urutan input pengguna. Pada setiap langkah dari posisi saat ini:
 
 ---
 
-## Catatan Penting: Keterbatasan Algoritma Greedy
+## Keterbatasan Algoritma Greedy
 
 Algoritma **Greedy (Nearest Neighbor)** pada mode *Rute tercepat* **tidak selalu menghasilkan rute dengan total jarak paling pendek secara keseluruhan (global optimum)**.
 
