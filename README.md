@@ -110,11 +110,13 @@ Karena pada setiap langkah, Greedy hanya mengambil keputusan terbaik secara **lo
 
 ---
 
-## Screenshot
+## Tampilan Aplikasi
 
-![Tampilan KupuRute](screenshot.png)
+<img src="assets/Tampilan-Web-Aplikasi-1.png" width="48%" alt="Tampilan Web Aplikasi 1">
+<img src="assets/Tampilan-Web-Aplikasi-2.png" width="48%" alt="Tampilan Web Aplikasi 2">
 
 ---
 
-## Demo
-![Video Interaktif KupuRute](video.mp4)
+## Video Demo
+
+<video src="https://github.com/lunacalista/proyek-navigasi-strukdat/raw/main/assets/Video-Interaktif-Web.mp4" controls width="100%"></video>
