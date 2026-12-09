@@ -1,14 +1,10 @@
-// =========================================================
-// DATA LOKASI (NODE) DAN JALAN (EDGE) KAMPUS ITS SUKOLILO
-// =========================================================
+//DATA LOKASI (NODE) DAN JALAN (EDGE)
 
-// Titik tengah peta saat pertama kali dibuka (area tengah Kampus ITS Sukolilo)
+//Titik tengah peta saat pertama kali dibuka (area tengah Kampus ITS Sukolilo)
 const KOORDINAT_TENGAH_ITS = [-7.2822, 112.7945];
 const ZOOM_AWAL_PETA = 16;
 
-// Daftar lokasi (node) di Kampus ITS Sukolilo
-// Catatan penting: koordinat di bawah adalah perkiraan posisi relatif
-// dan perlu diverifikasi langsung lewat Google Maps / OpenStreetMap
+//Daftar lokasi (node) di Kampus ITS Sukolilo
 const daftarLokasi = [
   { id: "gerbang", nama: "Gerbang Utama ITS (Bundaran ITS)", lat: -7.279545, lng: 112.790736 },
   { id: "graha", nama: "Graha Sepuluh Nopember", lat: -7.276757, lng: 112.7916019 },
@@ -25,9 +21,7 @@ const daftarLokasi = [
   { id: "robotika", nama: "Pusat Robotika ITS", lat: -7.277519, lng: 112.797476 }
 ];
 
-// Daftar jalan penghubung antar lokasi (edge dua arah).
-// Tidak semua lokasi dihubungkan langsung agar algoritma Dijkstra
-// benar-benar mencari jalur terpendek melewati persimpangan yang tersedia.
+//Daftar jalan penghubung antar lokasi (edge dua arah)
 const daftarJalan = [
   ["gerbang", "graha"],
   ["gerbang", "taman_alumni"],

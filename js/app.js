@@ -1,8 +1,4 @@
-// =========================================================
-// KONTROL PETA & INTERAKSI PENGGUNA
-// File ini bertugas menghubungkan data lokasi/jalan dengan
-// tampilan peta Leaflet dan panel di sebelah kiri.
-// =========================================================
+//KONTROL PETA & INTERAKSI PENGGUNA
 
 // Daftar warna berbeda untuk membedakan tiap ruas perjalanan di peta
 const WARNA_RUAS = [
@@ -16,29 +12,28 @@ const WARNA_RUAS = [
   "#0d9488"
 ];
 
-// Variabel global untuk menyimpan peta, graph, marker, dan lapisan garis rute
+//Variabel global untuk menyimpan peta, graph, marker, dan lapisan garis rute
 let peta = null;
 let graphKampus = null;
 let grupGarisRute = null;
 
-// Menyimpan objek L.marker berdasarkan id lokasi agar ikonnya mudah diubah
+//Menyimpan objek L.marker berdasarkan id lokasi agar ikonnya mudah diubah
 const petaMarker = {};
 
-// State pilihan pengguna: satu titik awal dan daftar tujuan berurutan
+//State pilihan pengguna (satu titik awal dan daftar tujuan berurutan)
 let titikAwal = null;
 let daftarTujuan = [];
 let modeTerpilih = "urutan";
 
-// Menyimpan urutan kunjungan dan ruas hasil perhitungan rute terakhir
+//Menyimpan urutan kunjungan dan ruas hasil perhitungan rute terakhir
 let urutanHasilTerakhir = null;
 let daftarRuasTerakhir = null;
 
-// Menyimpan marker dan timer animasi kendaraan di sepanjang rute
+//Menyimpan marker dan timer animasi kendaraan di sepanjang rute
 let markerKendaraan = null;
 let timerAnimasiKendaraan = null;
 
-// Fungsi bantu untuk mencari objek lokasi berdasarkan id-nya.
-// Pakai loop for biasa agar mirip perulangan di C++ atau Python.
+//Fungsi bantu untuk mencari objek lokasi berdasarkan id-nya memakai loop for
 function cariLokasiBerdasarkanId(idDicari) {
   for (let i = 0; i < daftarLokasi.length; i++) {
     if (daftarLokasi[i].id === idDicari) {
@@ -48,8 +43,8 @@ function cariLokasiBerdasarkanId(idDicari) {
   return null;
 }
 
-// Fungsi bantu untuk mencari posisi indeks suatu id di dalam daftarTujuan.
-// Mengembalikan -1 jika id tidak ditemukan.
+//Fungsi bantu untuk mencari posisi indeks suatu id di dalam daftarTujuan
+// Mengembalikan -1 jika id tidak ditemukan
 function cariIndeksDalamArray(daftar, idDicari) {
   for (let i = 0; i < daftar.length; i++) {
     if (daftar[i] === idDicari) {
@@ -59,7 +54,7 @@ function cariIndeksDalamArray(daftar, idDicari) {
   return -1;
 }
 
-// Membuat ikon marker sesuai status lokasi: biasa (ungu), awal (hijau S), atau tujuan (oranye angka)
+//Membuat ikon marker sesuai status lokasi: biasa (ungu), awal (hijau S), atau tujuan (oranye angka)
 function buatIkonMarker(kelasTambahan, teksLabel, ukuran) {
   const setengahUkuran = ukuran / 2;
   return L.divIcon({
@@ -70,7 +65,7 @@ function buatIkonMarker(kelasTambahan, teksLabel, ukuran) {
   });
 }
 
-// Membuat peta Leaflet yang berpusat di Kampus ITS Sukolilo
+//Membuat peta Leaflet yang berpusat di Kampus ITS Sukolilo
 function inisialisasiPeta() {
   peta = L.map("peta").setView(KOORDINAT_TENGAH_ITS, ZOOM_AWAL_PETA);
 
@@ -79,13 +74,12 @@ function inisialisasiPeta() {
     attribution: "&copy; OpenStreetMap contributors"
   }).addTo(peta);
 
-  // Buat satu layerGroup khusus untuk menampung garis rute berwarna
-  // supaya mudah dihapus sekaligus saat Reset atau hitung ulang
+  //Membuat satu layerGroup khusus untuk menampung garis rute berwarna agar mudah dihapus sekaligus saat Reset atau hitung ulang
   grupGarisRute = L.layerGroup().addTo(peta);
 }
 
-// Menggambar semua garis jalan (edge) sebagai garis abu-abu putus-putus.
-// Garis jalan digambar lebih dulu sebelum marker agar posisi marker berada di atas garis.
+//Menggambar semua garis jalan (edge) sebagai garis abu-abu putus-putus
+//Garis jalan digambar lebih dulu sebelum marker agar posisi marker berada di atas garis
 function gambarJaringanJalan() {
   for (let i = 0; i < daftarJalan.length; i++) {
     const idAsal = daftarJalan[i][0];
@@ -110,7 +104,7 @@ function gambarJaringanJalan() {
   }
 }
 
-// Menggambar semua titik lokasi (node) di atas peta dan memasang aksi klik
+//Menggambar semua titik lokasi (node) di atas peta dan memasang aksi klik
 function gambarSemuaMarker() {
   for (let i = 0; i < daftarLokasi.length; i++) {
     const lokasi = daftarLokasi[i];
@@ -133,12 +127,12 @@ function gambarSemuaMarker() {
   }
 }
 
-// Memformat angka jarak menjadi ribuan Indonesia yang rapi (contoh: 1.085 m)
+//Memformat angka jarak menjadi ribuan Indonesia yang rapi
 function formatMeter(angka) {
   return angka.toLocaleString("id-ID") + " m";
 }
 
-// Menghentikan animasi kendaraan dan menghapus ikon kendaraan dari peta
+//Menghentikan animasi kendaraan dan menghapus ikon kendaraan dari peta
 function hentikanAnimasiKendaraan() {
   if (timerAnimasiKendaraan !== null) {
     clearInterval(timerAnimasiKendaraan);
@@ -150,7 +144,7 @@ function hentikanAnimasiKendaraan() {
   }
 }
 
-// Menghapus garis rute lama dan menyembunyikan kartu hasil setiap kali pilihan berubah
+//Menghapus garis rute lama dan menyembunyikan hasil setiap kali pilihan berubah
 function bersihkanHasilRute() {
   hentikanAnimasiKendaraan();
   urutanHasilTerakhir = null;
@@ -162,7 +156,7 @@ function bersihkanHasilRute() {
   sembunyikanPeringatan();
 }
 
-// Menampilkan atau menyembunyikan pesan peringatan validasi
+//Menampilkan atau menyembunyikan pesan peringatan validasi
 function tampilkanPeringatan(pesan) {
   const elemenPesan = document.getElementById("pesan-peringatan");
   elemenPesan.textContent = pesan;
@@ -175,7 +169,7 @@ function sembunyikanPeringatan() {
   elemenPesan.hidden = true;
 }
 
-// Mengatur logika ketika pengguna mengklik salah satu marker di peta
+//Mengatur logika ketika pengguna mengklik salah satu marker di peta
 function tanganiKlikMarker(idLokasi) {
   bersihkanHasilRute();
 
@@ -205,21 +199,21 @@ function tanganiKlikMarker(idLokasi) {
   perbaruiSemuaTampilan();
 }
 
-// Menghapus satu tujuan berdasarkan posisinya di daftarTujuan (dipanggil oleh tombol ×)
+//Menghapus satu tujuan berdasarkan posisinya di daftarTujuan (dipanggil oleh tombol ×)
 function hapusTujuanPadaIndeks(indeks) {
   bersihkanHasilRute();
   daftarTujuan.splice(indeks, 1);
   perbaruiSemuaTampilan();
 }
 
-// Menghapus titik awal (dipanggil oleh tombol × pada titik awal)
+//Menghapus titik awal (dipanggil oleh tombol × pada titik awal)
 function hapusTitikAwal() {
   bersihkanHasilRute();
   titikAwal = null;
   perbaruiSemuaTampilan();
 }
 
-// Mengembalikan seluruh pilihan ke kondisi kosong (dipanggil oleh tombol Reset)
+//Mengembalikan seluruh pilihan ke kondisi kosong (dipanggil oleh tombol Reset)
 function resetSemuaPilihan() {
   titikAwal = null;
   daftarTujuan = [];
@@ -227,9 +221,9 @@ function resetSemuaPilihan() {
   perbaruiSemuaTampilan();
 }
 
-// Memperbarui warna dan label semua marker di peta sesuai pilihan atau hasil rute
+//Memperbarui warna dan label semua marker di peta sesuai pilihan atau hasil rute
 function perbaruiMarkerDiPeta() {
-  // Jika rute sudah dihitung, nomor marker tujuan mengikuti urutan kunjungan sebenarnya
+  //Jika rute sudah dihitung, nomor marker tujuan mengikuti urutan kunjungan sebenarnya
   const daftarNomorTujuan =
     urutanHasilTerakhir !== null ? urutanHasilTerakhir.slice(1) : daftarTujuan;
 
@@ -250,7 +244,7 @@ function perbaruiMarkerDiPeta() {
   }
 }
 
-// Membuat elemen baris HTML untuk satu lokasi di panel kiri (dengan lencana dan tombol ×)
+//Membuat elemen baris HTML untuk satu lokasi di panel kiri (dengan lencana dan tombol ×)
 function buatElemenItemLokasi(teksLencana, kelasLencana, namaLokasi, aksiHapus) {
   const baris = document.createElement("div");
   baris.className = "item-lokasi";
@@ -276,7 +270,7 @@ function buatElemenItemLokasi(teksLencana, kelasLencana, namaLokasi, aksiHapus) 
   return baris;
 }
 
-// Memperbarui isi daftar Titik Awal dan Daftar Tujuan di panel kiri
+//Memperbarui isi daftar Titik Awal dan Daftar Tujuan di panel kiri
 function perbaruiPanelPilihan() {
   const wadahAwal = document.getElementById("wadah-titik-awal");
   const wadahTujuan = document.getElementById("wadah-daftar-tujuan");
@@ -316,13 +310,13 @@ function perbaruiPanelPilihan() {
   }
 }
 
-// Satu fungsi pusat untuk menyinkronkan peta dan panel setiap kali ada perubahan
+//Satu fungsi pusat untuk menyinkronkan peta dan panel setiap kali ada perubahan
 function perbaruiSemuaTampilan() {
   perbaruiMarkerDiPeta();
   perbaruiPanelPilihan();
 }
 
-// Mengubah daftar id jalur menjadi kumpulan koordinat [lat, lng] untuk Leaflet polyline
+//Mengubah daftar id jalur menjadi kumpulan koordinat [lat, lng] untuk Leaflet polyline
 function ubahJalurKeKoordinat(jalurId) {
   const daftarKoordinat = [];
   for (let i = 0; i < jalurId.length; i++) {
@@ -334,9 +328,8 @@ function ubahJalurKeKoordinat(jalurId) {
   return daftarKoordinat;
 }
 
-// Menggambar garis rute di peta: semua garis putih dulu, lalu garis berwarna di atasnya.
-// Ruas lebih awal dibuat lebih tebal agar jika dua ruas melewati jalan yang sama,
-// tepi garis yang lebih awal tetap terlihat di bawah garis berikutnya.
+//Menggambar garis rute di peta: semua garis putih dulu, lalu garis berwarna di atasnya
+//Ruas lebih awal dibuat lebih tebal agar jika dua ruas melewati jalan yang sama, tepi garis yang lebih awal tetap terlihat di bawah garis berikutnya
 function gambarRuteDiPeta(daftarRuas) {
   grupGarisRute.clearLayers();
 
@@ -352,7 +345,7 @@ function gambarRuteDiPeta(daftarRuas) {
     }
   }
 
-  // Langkah 1: Gambar SEMUA garis putih terlebih dahulu sebagai alas kontras
+  //Menggambar semua garis putih terlebih dahulu sebagai alas kontras
   for (let i = 0; i < daftarRuas.length; i++) {
     const tebalWarna = Math.max(4, 10 - i * 1.5);
     L.polyline(daftarKoordinatPerRuas[i], {
@@ -364,7 +357,7 @@ function gambarRuteDiPeta(daftarRuas) {
     }).addTo(grupGarisRute);
   }
 
-  // Langkah 2: Gambar SEMUA garis berwarna di atas lapisan putih
+  //Menggambar semua garis berwarna di atas lapisan putih
   for (let i = 0; i < daftarRuas.length; i++) {
     const tebalWarna = Math.max(4, 10 - i * 1.5);
     const warnaRuas = WARNA_RUAS[i % WARNA_RUAS.length];
@@ -378,13 +371,13 @@ function gambarRuteDiPeta(daftarRuas) {
     }).addTo(grupGarisRute);
   }
 
-  // Otomatis zoom peta agar seluruh rute terlihat pas di layar
+  //Otomatis zoom peta agar seluruh rute terlihat pas di layar
   if (semuaTitikRute.length > 0) {
     peta.fitBounds(semuaTitikRute, { padding: [45, 45] });
   }
 }
 
-// Mengganti mode perhitungan rute dan memperbarui border aktif kartu mode
+//Mengganti mode perhitungan rute dan memperbarui border aktif kartu mode
 function ubahModeRute(modeBaru) {
   modeTerpilih = modeBaru;
 
@@ -403,7 +396,7 @@ function ubahModeRute(modeBaru) {
   perbaruiMarkerDiPeta();
 }
 
-// Membuat satu kalimat perbandingan antara mode yang dipilih dan mode pembanding
+//Membuat satu kalimat perbandingan antara mode yang dipilih dan mode pembanding
 function buatKalimatPerbandingan(totalAktif, totalPembanding, namaModePembanding) {
   const selisih = totalPembanding - totalAktif;
 
@@ -440,7 +433,7 @@ function buatKalimatPerbandingan(totalAktif, totalPembanding, namaModePembanding
   );
 }
 
-// Menampilkan chip urutan, rincian jarak tiap ruas, dan total jarak pada Kartu Hasil
+//Menampilkan chip urutan, rincian jarak tiap ruas, dan total jarak
 function tampilkanPanelHasilRute(hasilRute, kalimatPerbandingan) {
   const wadahChip = document.getElementById("wadah-chip-urutan");
   const wadahRuas = document.getElementById("wadah-rincian-ruas");
@@ -450,7 +443,7 @@ function tampilkanPanelHasilRute(hasilRute, kalimatPerbandingan) {
   wadahChip.innerHTML = "";
   wadahRuas.innerHTML = "";
 
-  // 1. Tampilkan chip urutan kunjungan: S Awal -> 1 Tujuan -> 2 Tujuan ...
+  //Menampilkan chip urutan kunjungan: S Awal -> 1 Tujuan -> 2 Tujuan ...
   for (let i = 0; i < hasilRute.urutan.length; i++) {
     if (i > 0) {
       const panah = document.createElement("span");
@@ -480,14 +473,14 @@ function tampilkanPanelHasilRute(hasilRute, kalimatPerbandingan) {
     wadahChip.appendChild(chip);
   }
 
-  // 2. Tampilkan rincian tiap ruas perjalanan dengan strip warna sesuai garis di peta
+  //Menampilkan rincian tiap ruas perjalanan dengan strip warna sesuai garis di peta
   for (let i = 0; i < hasilRute.ruas.length; i++) {
     const ruas = hasilRute.ruas[i];
     const lokasiDari = cariLokasiBerdasarkanId(ruas.dari);
     const lokasiKe = cariLokasiBerdasarkanId(ruas.ke);
     const warnaStrip = WARNA_RUAS[i % WARNA_RUAS.length];
 
-    // Ubah array id jalur menjadi teks nama lokasi yang dilewati
+    //Mengubah array id jalur menjadi teks nama lokasi yang dilewati
     const daftarNamaJalur = [];
     for (let j = 0; j < ruas.jalur.length; j++) {
       const titikLewat = cariLokasiBerdasarkanId(ruas.jalur[j]);
@@ -521,22 +514,22 @@ function tampilkanPanelHasilRute(hasilRute, kalimatPerbandingan) {
     wadahRuas.appendChild(kartuRuas);
   }
 
-  // 3. Tampilkan total jarak dan kalimat perbandingan di kotak gelap
+  //Menampilkan total jarak dan kalimat perbandingan di kotak gelap
   teksTotal.textContent = formatMeter(hasilRute.total);
   teksPerbandingan.textContent = kalimatPerbandingan;
 
-  // Munculkan kartu hasil rute
+  //Memunculkan layout hasil rute
   document.getElementById("kartu-hasil").hidden = false;
 }
 
-// Memecah seluruh rute menjadi titik-titik rapat agar gerakan kendaraan terlihat mulus
+//Memecah seluruh rute menjadi titik-titik rapat agar gerakan kendaraan terlihat mulus
 function bangunTitikAnimasiRute(daftarRuas) {
   const urutanNodeLengkap = [];
 
   for (let i = 0; i < daftarRuas.length; i++) {
     const jalur = daftarRuas[i].jalur;
     for (let j = 0; j < jalur.length; j++) {
-      // Hindari menduplikasi titik sambungan antara akhir ruas i dan awal ruas i+1
+      //Hindari menduplikasi titik sambungan antara akhir ruas i dan awal ruas i+1
       if (i > 0 && j === 0) {
         continue;
       }
@@ -546,13 +539,13 @@ function bangunTitikAnimasiRute(daftarRuas) {
 
   const titikHalus = [];
 
-  // Gunakan interpolasi linear (LERP) di antara setiap dua node yang berdekatan
+  //Menggunakan interpolasi linear (LERP) di antara setiap dua node yang berdekatan
   for (let i = 0; i < urutanNodeLengkap.length - 1; i++) {
     const lokasiA = cariLokasiBerdasarkanId(urutanNodeLengkap[i]);
     const lokasiB = cariLokasiBerdasarkanId(urutanNodeLengkap[i + 1]);
     const jarakSegmen = hitungJarakMeter(lokasiA, lokasiB);
 
-    // Makin jauh jarak segmen, makin banyak langkahnya agar kecepatan kendaraan stabil
+    //Makin jauh jarak segmen, makin banyak langkahnya agar kecepatan kendaraan stabil
     const jumlahLangkah = Math.max(12, Math.round(jarakSegmen / 12));
 
     for (let langkah = 0; langkah < jumlahLangkah; langkah++) {
@@ -563,7 +556,7 @@ function bangunTitikAnimasiRute(daftarRuas) {
     }
   }
 
-  // Pastikan titik paling akhir juga ikut dimasukkan
+  //Memastikan titik paling akhir juga ikut dimasukkan
   if (urutanNodeLengkap.length > 0) {
     const lokasiAkhir = cariLokasiBerdasarkanId(
       urutanNodeLengkap[urutanNodeLengkap.length - 1]
@@ -574,7 +567,7 @@ function bangunTitikAnimasiRute(daftarRuas) {
   return titikHalus;
 }
 
-// Menjalankan animasi ikon kendaraan kecil bergerak dari titik awal hingga tujuan akhir
+//Menjalankan animasi ikon kendaraan kecil bergerak dari titik awal hingga tujuan akhir
 function jalankanAnimasiKendaraan(daftarRuas) {
   hentikanAnimasiKendaraan();
 
@@ -590,7 +583,7 @@ function jalankanAnimasiKendaraan(daftarRuas) {
     iconAnchor: [17, 17]
   });
 
-  // zIndexOffset: 1000 agar ikon kendaraan selalu tampil di atas garis dan marker lokasi
+  //zIndexOffset: 1000 agar ikon kendaraan selalu tampil di atas garis dan marker lokasi
   markerKendaraan = L.marker(daftarTitik[0], {
     icon: ikonKendaraan,
     zIndexOffset: 1000
@@ -608,7 +601,7 @@ function jalankanAnimasiKendaraan(daftarRuas) {
   }, 35);
 }
 
-// Menjalankan validasi, pengecekan konektivitas BFS, lalu menghitung dan menggambar rute
+//Menjalankan validasi, pengecekan konektivitas BFS, lalu menghitung dan menggambar rute
 function tanganiHitungRute() {
   sembunyikanPeringatan();
 
@@ -622,13 +615,13 @@ function tanganiHitungRute() {
     return;
   }
 
-  // Cek terlebih dahulu dengan BFS apakah semua tujuan bisa dijangkau dari titik awal
+  //Mengecek terlebih dahulu dengan BFS apakah semua tujuan bisa dijangkau dari titik awal
   if (semuaTerhubung(graphKampus, titikAwal, daftarTujuan) === false) {
     tampilkanPeringatan("Sebagian tujuan tidak terhubung dengan jaringan jalan.");
     return;
   }
 
-  // Hitung kedua mode sekaligus agar total jaraknya bisa langsung dibandingkan
+  //Menghitung kedua mode sekaligus agar total jaraknya bisa langsung dibandingkan
   const hasilUrutan = ruteSesuaiUrutan(graphKampus, titikAwal, daftarTujuan);
   const hasilGreedy = ruteGreedy(graphKampus, titikAwal, daftarTujuan);
 
@@ -657,13 +650,13 @@ function tanganiHitungRute() {
   jalankanAnimasiKendaraan(hasilRute.ruas);
 }
 
-// Fungsi utama yang dijalankan otomatis setelah seluruh halaman selesai dimuat
+//Fungsi utama yang dijalankan otomatis setelah seluruh halaman selesai dimuat
 function mulaiAplikasi() {
   inisialisasiPeta();
   gambarJaringanJalan();
   gambarSemuaMarker();
 
-  // Bangun graph di awal agar siap dipakai saat menghitung rute
+  //Bangun graph di awal agar siap dipakai saat menghitung rute
   graphKampus = buatGraph(daftarLokasi, daftarJalan);
 
   const tombolHitung = document.getElementById("tombol-hitung");
@@ -678,14 +671,14 @@ function mulaiAplikasi() {
     }
   });
 
-  // Menjaga ukuran kanvas Leaflet tetap pas saat ukuran jendela diubah (desktop <-> HP)
+  //Menjaga ukuran kanvas Leaflet tetap pas saat ukuran jendela diubah dari desktop ke mobile atau sebaliknya
   window.addEventListener("resize", function () {
     if (peta !== null) {
       peta.invalidateSize();
     }
   });
 
-  // Pasang event listener untuk kedua radio pilihan mode rute
+  //Memasang event listener untuk kedua radio pilihan mode rute
   const daftarRadioMode = document.querySelectorAll('input[name="mode-rute"]');
   for (let i = 0; i < daftarRadioMode.length; i++) {
     daftarRadioMode[i].addEventListener("change", function () {
@@ -696,5 +689,5 @@ function mulaiAplikasi() {
   perbaruiSemuaTampilan();
 }
 
-// Jalankan mulaiAplikasi saat browser selesai membaca seluruh HTML
+//Menjalankan mulaiAplikasi saat browser selesai membaca seluruh HTML
 window.addEventListener("DOMContentLoaded", mulaiAplikasi);

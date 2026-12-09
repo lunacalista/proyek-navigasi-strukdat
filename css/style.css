@@ -161,7 +161,7 @@ body {
   background-color: #f97316;
 }
 
-/* Tombol silang (×) untuk menghapus satu lokasi */
+/*Tombol silang (×) untuk menghapus satu lokasi*/
 .tombol-hapus {
   width: 24px;
   height: 24px;
@@ -184,9 +184,7 @@ body {
   gap: 8px;
 }
 
-/* =========================================================
-   Kartu Pilihan Mode Rute (Radio berbentuk kartu)
-   ========================================================= */
+/*Kartu Pilihan Mode Rute (Radio berbentuk kartu)*/
 .daftar-mode {
   display: flex;
   flex-direction: column;
@@ -232,7 +230,7 @@ body {
   line-height: 1.4;
 }
 
-/* Pesan peringatan validasi pilihan */
+/*Pesan peringatan validasi pilihan*/
 .pesan-peringatan {
   margin-top: 8px;
   padding: 8px 10px;
@@ -243,7 +241,7 @@ body {
   font-size: 0.84rem;
 }
 
-/* Tombol utama (Hitung Rute) dengan gradasi warna tema ungu */
+/*Tombol utama (Hitung Rute) dengan gradasi warna tema ungu*/
 .tombol-utama {
   flex: 2;
   padding: 10px 14px;
@@ -260,7 +258,7 @@ body {
   opacity: 0.92;
 }
 
-/* Tombol sekunder (Reset) dengan border netral */
+/*Tombol sekunder (Reset) dengan border netral*/
 .tombol-sekunder {
   flex: 1;
   padding: 10px 14px;
@@ -277,9 +275,7 @@ body {
   background-color: #f3f4f6;
 }
 
-/* =========================================================
-   Kartu Hasil Rute (Chip urutan, rincian ruas, kotak total)
-   ========================================================= */
+/*Kartu Hasil Rute (Chip urutan, rincian ruas, kotak total)*/
 .wadah-chip {
   display: flex;
   flex-wrap: wrap;
@@ -390,7 +386,7 @@ body {
   color: #e9d5ff;
 }
 
-/* Tombol putar ulang animasi kendaraan di dalam kartu hasil rute */
+/*Tombol putar ulang animasi kendaraan di dalam kartu hasil rute*/
 .tombol-animasi {
   width: 100%;
   margin-top: 10px;
@@ -409,7 +405,7 @@ body {
   background-color: var(--warna-tema-border);
 }
 
-/* Peta memenuhi sisa layar di sebelah kanan */
+/*Peta memenuhi sisa layar di sebelah kanan*/
 .wadah-peta {
   flex: 1;
   height: 100%;
@@ -420,10 +416,7 @@ body {
   height: 100%;
 }
 
-/* =========================================================
-   Tampilan Marker Kustom (L.divIcon)
-   Lingkaran dengan border putih dan bayangan agar jelas di peta.
-   ========================================================= */
+/*Tampilan Marker Kustom*/
 .marker-lokasi {
   width: 16px;
   height: 16px;
@@ -445,14 +438,14 @@ body {
   transform: scale(1.12);
 }
 
-/*Marker titik awal: lingkaran hijau dengan huruf "S"*/
+/*Marker titik awal (lingkaran hijau dengan huruf "S")*/
 .marker-awal {
   width: 28px;
   height: 28px;
   background-color: #16a34a;
 }
 
-/*Marker titik tujuan: lingkaran oranye dengan angka urutan*/
+/*Marker titik tujuan (lingkaran oranye dengan angka urutan)*/
 .marker-tujuan {
   width: 28px;
   height: 28px;
@@ -474,7 +467,7 @@ body {
   line-height: 1;
 }
 
-/*Tampilan responsif untuk layar HP: peta di atas, panel di bawah*/
+/*Tampilan responsif untuk layar HP (peta di atas, panel di bawah)*/
 @media (max-width: 768px) {
   .wadah-aplikasi {
     flex-direction: column-reverse;
