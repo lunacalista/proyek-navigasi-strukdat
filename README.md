@@ -118,5 +118,3 @@ Karena pada setiap langkah, Greedy hanya mengambil keputusan terbaik secara **lo
 ---
 
 ## Video Demo
-
-<video src="https://github.com/lunacalista/proyek-navigasi-strukdat/raw/main/assets/Video-Interaktif-Web.mp4" controls width="100%"></video>
