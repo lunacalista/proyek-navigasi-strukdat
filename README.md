@@ -118,3 +118,4 @@ Karena pada setiap langkah, Greedy hanya mengambil keputusan terbaik secara **lo
 ---
 
 ## Video Demo
+https://github.com/user-attachments/assets/c0625c2b-7287-466c-89e4-f192cca1a153
