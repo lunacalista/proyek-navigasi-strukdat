@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Navigasi Multi Tujuan - Kampus ITS</title>
+  <title>KupuRute — Navigasi Multi Tujuan ITS</title>
+
+  <!-- Font serif klasik untuk judul + sans-serif bersih untuk isi (ada fallback sistem jika offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
 
   <!-- CSS Leaflet 1.9.4 dari CDN jsdelivr untuk tampilan peta dan marker -->
   <link
@@ -11,30 +19,73 @@
     href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
   >
 
-  <!-- CSS buatan pribadi untuk mengatur layout dan tema warna -->
+  <!-- CSS buatan sendiri tema terang gading, biru safir, emas antik, dan kupu-kupu -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Pembungkus utama (panel kiri untuk kontrol dan kanan untuk peta) -->
   <div class="wadah-aplikasi">
-    <!-- Panel kiri tempat menampilkan informasi, pilihan titik, dan hasil -->
+    <!-- Panel kiri kontrol perjalanan bertema gading & bingkai emas -->
     <aside class="panel-kiri">
+      <!-- Ornamen kupu-kupu biru lembut di latar bawah panel -->
+      <svg class="ornamen-panel" viewBox="0 0 220 140" aria-hidden="true">
+        <g transform="translate(24,36) rotate(-14)">
+          <path d="M36 30 C16 4, 2 14, 10 34 C16 46, 28 42, 36 34 Z" fill="#93c5fd" fill-opacity="0.35" stroke="#c69e4a" stroke-opacity="0.45" stroke-width="1.2"/>
+          <path d="M36 30 C56 4, 70 14, 62 34 C56 46, 44 42, 36 34 Z" fill="#60a5fa" fill-opacity="0.32" stroke="#c69e4a" stroke-opacity="0.45" stroke-width="1.2"/>
+          <path d="M36 34 C22 40, 14 56, 24 62 C32 66, 36 52, 36 36 Z" fill="#bfdbfe" fill-opacity="0.32" stroke="#c69e4a" stroke-opacity="0.4" stroke-width="1"/>
+          <path d="M36 34 C50 40, 58 56, 48 62 C40 66, 36 52, 36 36 Z" fill="#93c5fd" fill-opacity="0.32" stroke="#c69e4a" stroke-opacity="0.4" stroke-width="1"/>
+          <line x1="36" y1="22" x2="36" y2="52" stroke="#1e3a8a" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(128,68) rotate(12) scale(0.72)">
+          <path d="M36 30 C16 4, 2 14, 10 34 C16 46, 28 42, 36 34 Z" fill="#60a5fa" fill-opacity="0.32" stroke="#c69e4a" stroke-opacity="0.45" stroke-width="1.2"/>
+          <path d="M36 30 C56 4, 70 14, 62 34 C56 46, 44 42, 36 34 Z" fill="#3b82f6" fill-opacity="0.28" stroke="#c69e4a" stroke-opacity="0.45" stroke-width="1.2"/>
+          <path d="M36 34 C22 40, 14 56, 24 62 C32 66, 36 52, 36 36 Z" fill="#93c5fd" fill-opacity="0.3" stroke="#c69e4a" stroke-opacity="0.4" stroke-width="1"/>
+          <path d="M36 34 C50 40, 58 56, 48 62 C40 66, 36 52, 36 36 Z" fill="#60a5fa" fill-opacity="0.3" stroke="#c69e4a" stroke-opacity="0.4" stroke-width="1"/>
+          <line x1="36" y1="22" x2="36" y2="52" stroke="#1e3a8a" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <!-- Header aplikasi dengan motif bingkai emas dan kupu-kupu biru -->
       <header class="header-panel">
-        <h1>Navigasi Multi Tujuan</h1>
-        <p>Kampus ITS Sukolilo &bull; Struktur Data &amp; Analisa Algoritma (EC234303)</p>
+        <div class="baris-judul-brand">
+          <svg class="ikon-brand" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 23 C12 6, 2 12, 7 25 C11 33, 19 30, 24 25 Z" fill="#93c5fd" stroke="#e6c87a" stroke-width="1.5"/>
+            <path d="M24 23 C36 6, 46 12, 41 25 C37 33, 29 30, 24 25 Z" fill="#60a5fa" stroke="#e6c87a" stroke-width="1.5"/>
+            <path d="M24 25 C15 29, 10 40, 17 43 C22 45, 24 36, 24 26 Z" fill="#dbeafe" stroke="#e6c87a" stroke-width="1.3"/>
+            <path d="M24 25 C33 29, 38 40, 31 43 C26 45, 24 36, 24 26 Z" fill="#93c5fd" stroke="#e6c87a" stroke-width="1.3"/>
+            <line x1="24" y1="16" x2="24" y2="37" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
+            <path d="M24 16 C21 12, 18 11, 16 12" fill="none" stroke="#e6c87a" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M24 16 C27 12, 30 11, 32 12" fill="none" stroke="#e6c87a" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h1>KupuRute</h1>
+            <p>Rute ke banyak tujuan di sekitar ITS Sukolilo</p>
+          </div>
+        </div>
       </header>
 
       <div class="isi-panel">
-        <!-- Menampilkan titik awal dan daftar tujuan yang dipilih dari peta -->
+        <!-- Pencarian lokasi dan daftar titik awal + tujuan -->
         <section class="kartu">
-          <h2>1. Pilih titik di peta</h2>
+          <h2>Titik Perjalanan</h2>
+
+          <!-- Kotak pencarian cepat lokasi kampus -->
+          <div class="kotak-pencarian">
+            <input
+              id="input-cari-lokasi"
+              class="input-cari"
+              type="text"
+              placeholder="Cari lokasi untuk ditambah..."
+              autocomplete="off"
+            >
+            <div id="daftar-hasil-cari" class="dropdown-cari" hidden></div>
+          </div>
+
           <p class="teks-petunjuk">
-            Klik marker pertama untuk <strong>Titik Awal (S)</strong>, lalu klik
-            marker berikutnya untuk menambah <strong>Tujuan</strong>. Klik ulang
+            Klik titik di peta atau pilih dari pencarian di atas. Klik ulang
             marker untuk membatalkan.
           </p>
 
-          <!-- Bagian Titik Awal -->
+          <!-- Titik Awal -->
           <div class="grup-pilihan">
             <span class="label-grup">Titik Awal</span>
             <div id="wadah-titik-awal" class="daftar-pilihan">
@@ -42,7 +93,7 @@
             </div>
           </div>
 
-          <!-- Bagian Daftar Tujuan -->
+          <!-- Daftar Tujuan -->
           <div class="grup-pilihan">
             <span class="label-grup">Daftar Tujuan</span>
             <div id="wadah-daftar-tujuan" class="daftar-pilihan">
@@ -51,53 +102,50 @@
           </div>
         </section>
 
-        <!-- Memilih mode perhitungan rute -->
+        <!-- Memilih cara menyusun urutan kunjungan -->
         <section class="kartu">
-          <h2>2. Pilih cara menjalankan rute</h2>
-          <div class="daftar-mode">
-            <label class="kartu-mode aktif" id="label-mode-urutan">
+          <h2>Mode Perjalanan</h2>
+          <div class="daftar-mode-pill">
+            <label class="tombol-mode-pill aktif" id="label-mode-urutan">
               <input
                 type="radio"
                 name="mode-rute"
                 value="urutan"
                 checked
               >
-              <div class="isi-mode">
-                <strong>Sesuai Urutan</strong>
-                <span>Mengunjungi tujuan persis sesuai urutan yang Anda klik.</span>
-              </div>
+              <span>Sesuai urutan</span>
             </label>
 
-            <label class="kartu-mode" id="label-mode-greedy">
+            <label class="tombol-mode-pill" id="label-mode-greedy">
               <input
                 type="radio"
                 name="mode-rute"
                 value="greedy"
               >
-              <div class="isi-mode">
-                <strong>Otomatis (Greedy)</strong>
-                <span>Selalu menuju titik terdekat yang belum dikunjungi lewat jalan.</span>
-              </div>
+              <span>Rute tercepat</span>
             </label>
+          </div>
+          <p id="keterangan-mode" class="keterangan-mode">
+            Mengunjungi tujuan persis sesuai urutan yang Anda pilih.
+          </p>
+
+          <!-- Pesan peringatan jika pengguna belum memilih titik awal atau tujuan -->
+          <p id="pesan-peringatan" class="pesan-peringatan" hidden></p>
+
+          <!-- Tombol Hitung Rute dan Reset -->
+          <div class="baris-tombol">
+            <button id="tombol-hitung" class="tombol-utama" type="button">
+              Hitung Rute
+            </button>
+            <button id="tombol-reset" class="tombol-sekunder" type="button">
+              Reset
+            </button>
           </div>
         </section>
 
-        <!-- Pesan peringatan jika pengguna belum memilih titik awal atau tujuan -->
-        <p id="pesan-peringatan" class="pesan-peringatan" hidden></p>
-
-        <!-- Tombol Hitung Rute dan Reset -->
-        <div class="baris-tombol">
-          <button id="tombol-hitung" class="tombol-utama" type="button">
-            Hitung Rute
-          </button>
-          <button id="tombol-reset" class="tombol-sekunder" type="button">
-            Reset
-          </button>
-        </div>
-
-        <!-- Hasil Rute (tersembunyi sampai tombol Hitung Rute ditekan) -->
+        <!-- Ringkasan Rute (tersembunyi sampai Hitung Rute ditekan) -->
         <section id="kartu-hasil" class="kartu" hidden>
-          <h2>3. Hasil rute</h2>
+          <h2>Ringkasan Rute</h2>
 
           <!-- Urutan kunjungan dalam bentuk chip -->
           <div class="grup-pilihan">
@@ -111,16 +159,16 @@
             <div id="wadah-rincian-ruas" class="wadah-rincian-ruas"></div>
           </div>
 
-          <!-- Kotak gelap penampil total jarak tempuh dan perbandingan -->
+          <!-- Kotak biru midnight + bingkai emas untuk total jarak & perbandingan -->
           <div class="kotak-total-jarak">
             <span class="label-total">Total Jarak Tempuh</span>
             <strong id="teks-total-jarak" class="angka-total">0 m</strong>
             <p id="teks-perbandingan" class="teks-perbandingan"></p>
           </div>
 
-          <!-- Tombol untuk memutar ulang animasi kendaraan di sepanjang rute -->
+          <!-- Tombol untuk memutar ulang animasi kupu-kupu di sepanjang rute -->
           <button id="tombol-putar-ulang" class="tombol-animasi" type="button">
-            Putar Ulang Animasi Kendaraan
+            Putar Ulang Animasi Kupu-kupu
           </button>
         </section>
       </div>
@@ -129,10 +177,35 @@
     <!-- Area utama sebelah kanan tempat peta Leaflet dirender -->
     <main class="wadah-peta">
       <div id="peta"></div>
+
+      <!-- Ornamen kupu-kupu biru di pojok kanan atas peta (tidak menghalangi klik peta) -->
+      <svg class="ornamen-peta" viewBox="0 0 180 150" aria-hidden="true">
+        <g transform="translate(86,16) rotate(-10)">
+          <path d="M36 30 C16 4, 2 14, 10 34 C16 46, 28 42, 36 34 Z" fill="#3b82f6" fill-opacity="0.55" stroke="#c69e4a" stroke-width="1.3"/>
+          <path d="M36 30 C56 4, 70 14, 62 34 C56 46, 44 42, 36 34 Z" fill="#1d4ed8" fill-opacity="0.52" stroke="#c69e4a" stroke-width="1.3"/>
+          <path d="M36 34 C22 40, 14 56, 24 62 C32 66, 36 52, 36 36 Z" fill="#93c5fd" fill-opacity="0.55" stroke="#c69e4a" stroke-width="1.1"/>
+          <path d="M36 34 C50 40, 58 56, 48 62 C40 66, 36 52, 36 36 Z" fill="#60a5fa" fill-opacity="0.55" stroke="#c69e4a" stroke-width="1.1"/>
+          <line x1="36" y1="22" x2="36" y2="52" stroke="#1e293b" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(26,54) rotate(18) scale(0.62)">
+          <path d="M36 30 C16 4, 2 14, 10 34 C16 46, 28 42, 36 34 Z" fill="#60a5fa" fill-opacity="0.55" stroke="#c69e4a" stroke-width="1.3"/>
+          <path d="M36 30 C56 4, 70 14, 62 34 C56 46, 44 42, 36 34 Z" fill="#2563eb" fill-opacity="0.5" stroke="#c69e4a" stroke-width="1.3"/>
+          <path d="M36 34 C22 40, 14 56, 24 62 C32 66, 36 52, 36 36 Z" fill="#bfdbfe" fill-opacity="0.55" stroke="#c69e4a" stroke-width="1.1"/>
+          <path d="M36 34 C50 40, 58 56, 48 62 C40 66, 36 52, 36 36 Z" fill="#93c5fd" fill-opacity="0.55" stroke="#c69e4a" stroke-width="1.1"/>
+          <line x1="36" y1="22" x2="36" y2="52" stroke="#1e293b" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(116,86) rotate(-24) scale(0.5)">
+          <path d="M36 30 C16 4, 2 14, 10 34 C16 46, 28 42, 36 34 Z" fill="#93c5fd" fill-opacity="0.6" stroke="#c69e4a" stroke-width="1.4"/>
+          <path d="M36 30 C56 4, 70 14, 62 34 C56 46, 44 42, 36 34 Z" fill="#3b82f6" fill-opacity="0.55" stroke="#c69e4a" stroke-width="1.4"/>
+          <path d="M36 34 C22 40, 14 56, 24 62 C32 66, 36 52, 36 36 Z" fill="#dbeafe" fill-opacity="0.6" stroke="#c69e4a" stroke-width="1.2"/>
+          <path d="M36 34 C50 40, 58 56, 48 62 C40 66, 36 52, 36 36 Z" fill="#93c5fd" fill-opacity="0.6" stroke="#c69e4a" stroke-width="1.2"/>
+          <line x1="36" y1="22" x2="36" y2="52" stroke="#1e293b" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
     </main>
   </div>
 
-  <!-- Urutan script leaflet -> data.js -> algoritma.js -> app.js karena app.js membutuhkan fungsi dari algoritma.js dan data dari data.js -->
+  <!-- Urutan script: leaflet -> data.js -> algoritma.js -> app.js -->
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/data.js"></script>
   <script src="js/algoritma.js"></script>
