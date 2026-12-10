@@ -33,6 +33,9 @@ let daftarRuasTerakhir = null;
 let markerKupu = null;
 let timerAnimasiKupu = null;
 
+//Menyimpan ID timer animasi penelusuran jaringan jalan (BFS/DFS)
+let timerAnimasiJelajah = null;
+
 //Fungsi bantu untuk mencari objek lokasi berdasarkan id-nya
 function cariLokasiBerdasarkanId(idDicari) {
   for (let i = 0; i < daftarLokasi.length; i++) {
@@ -143,9 +146,18 @@ function hentikanAnimasiKupu() {
   }
 }
 
+// Menghentikan animasi penelusuran BFS/DFS jika sedang berjalan
+function hentikanAnimasiJelajah() {
+  if (timerAnimasiJelajah !== null) {
+    clearInterval(timerAnimasiJelajah);
+    timerAnimasiJelajah = null;
+  }
+}
+
 //Menghapus garis rute lama dan menyembunyikan kartu hasil setiap kali pilihan berubah
 function bersihkanHasilRute() {
   hentikanAnimasiKupu();
+  hentikanAnimasiJelajah();
   urutanHasilTerakhir = null;
   daftarRuasTerakhir = null;
   if (grupGarisRute !== null) {
@@ -310,6 +322,8 @@ function resetSemuaPilihan() {
   document.getElementById("input-cari-lokasi").value = "";
   document.getElementById("daftar-hasil-cari").hidden = true;
   bersihkanHasilRute();
+  setTombolJelajahAktif(null);
+  document.getElementById("wadah-hasil-jelajah").hidden = true;
   perbaruiSemuaTampilan();
 }
 
@@ -398,6 +412,12 @@ function perbaruiPanelPilihan() {
       );
       wadahTujuan.appendChild(itemTujuan);
     }
+  }
+
+  //Perbarui label titik awal untuk bagian Jelajahi Jaringan Jalan
+  const lokasiMulaiJelajah = cariLokasiBerdasarkanId(ambilAkarJelajah());
+  if (lokasiMulaiJelajah !== null) {
+    document.getElementById("label-mulai-jelajah").textContent = lokasiMulaiJelajah.nama;
   }
 }
 
@@ -703,6 +723,8 @@ function jalankanAnimasiKupu(daftarRuas) {
 //Menjalankan validasi, pengecekan konektivitas BFS, lalu menghitung dan menggambar rute
 function tanganiHitungRute() {
   sembunyikanPeringatan();
+  hentikanAnimasiJelajah();
+  setTombolJelajahAktif(null);
 
   if (titikAwal === null) {
     tampilkanPeringatan("Pilih Titik Awal (S) terlebih dahulu di peta atau pencarian.");
@@ -738,6 +760,141 @@ function tanganiHitungRute() {
   gambarRuteDiPeta(hasilRute.ruas);
   tampilkanPanelHasilRute(hasilRute, kalimatPerbandingan);
   jalankanAnimasiKupu(hasilRute.ruas);
+}
+
+//Menyorot tombol Jelajahi Jaringan Jalan yang sedang aktif
+function setTombolJelajahAktif(idTombolAktif) {
+  const daftarIdTombol = [
+    "tombol-jelajah-bfs",
+    "tombol-jelajah-dfs",
+    "tombol-pohon-rute"
+  ];
+  for (let i = 0; i < daftarIdTombol.length; i++) {
+    const tombol = document.getElementById(daftarIdTombol[i]);
+    if (daftarIdTombol[i] === idTombolAktif) {
+      tombol.classList.add("aktif");
+    } else {
+      tombol.classList.remove("aktif");
+    }
+  }
+}
+
+//Menentukan titik awal penelusuran jaringan jalan (Titik Awal S jika ada, atau Gerbang Utama)
+function ambilAkarJelajah() {
+  if (titikAwal !== null) {
+    return titikAwal;
+  }
+  return "gerbang";
+}
+
+//Menyalakan marker satu per satu dengan nomor langkah sesuai urutan BFS atau DFS
+function jalankanAnimasiJelajah(jenisAlgoritma) {
+  hentikanAnimasiJelajah();
+  hentikanAnimasiKupu();
+  perbaruiMarkerDiPeta();
+
+  const idTombol =
+    jenisAlgoritma === "BFS" ? "tombol-jelajah-bfs" : "tombol-jelajah-dfs";
+  setTombolJelajahAktif(idTombol);
+
+  const idMulai = ambilAkarJelajah();
+  const lokasiMulai = cariLokasiBerdasarkanId(idMulai);
+
+  const urutanKunjungan =
+    jenisAlgoritma === "BFS"
+      ? bfs(graphKampus, idMulai)
+      : dfs(graphKampus, idMulai);
+
+  const wadahJelajah = document.getElementById("wadah-hasil-jelajah");
+  const judulJelajah = document.getElementById("judul-hasil-jelajah");
+  const isiJelajah = document.getElementById("isi-hasil-jelajah");
+
+  judulJelajah.textContent =
+    "Urutan penelusuran " + jenisAlgoritma + " dari " + lokasiMulai.nama + ":";
+  isiJelajah.textContent = "Memulai penelusuran...";
+  wadahJelajah.hidden = false;
+
+  const barisTeksUrutan = [];
+  let langkah = 0;
+
+  timerAnimasiJelajah = setInterval(function () {
+    if (langkah >= urutanKunjungan.length) {
+      hentikanAnimasiJelajah();
+      return;
+    }
+
+    const idNode = urutanKunjungan[langkah];
+    const nomorLangkah = langkah + 1;
+    const lokasi = cariLokasiBerdasarkanId(idNode);
+
+    petaMarker[idNode].setIcon(
+      buatIkonMarker("marker-jelajah", String(nomorLangkah), 28)
+    );
+
+    barisTeksUrutan.push(nomorLangkah + ". " + lokasi.nama);
+    isiJelajah.textContent = barisTeksUrutan.join("\n");
+
+    langkah = langkah + 1;
+  }, 450);
+}
+
+//Menyusun teks pohon berindentasi secara rekursif dari struktur Tree buatPohon()
+function susunTeksPohon(pohon, idNode, awalan, apakahTerakhir, apakahAkar) {
+  const simpul = pohon.node[idNode];
+  const lokasi = cariLokasiBerdasarkanId(idNode);
+  const daftarBaris = [];
+
+  if (apakahAkar === true) {
+    daftarBaris.push(lokasi.nama + " (akar)");
+  } else {
+    const cabang = apakahTerakhir === true ? "└── " : "├── ";
+    daftarBaris.push(awalan + cabang + lokasi.nama);
+  }
+
+  let awalanAnak = awalan;
+  if (apakahAkar === false) {
+    awalanAnak = awalan + (apakahTerakhir === true ? "    " : "│   ");
+  }
+
+  for (let i = 0; i < simpul.anak.length; i++) {
+    const idAnak = simpul.anak[i];
+    const anakTerakhir = i === simpul.anak.length - 1;
+    const barisAnak = susunTeksPohon(pohon, idAnak, awalanAnak, anakTerakhir, false);
+
+    for (let j = 0; j < barisAnak.length; j++) {
+      daftarBaris.push(barisAnak[j]);
+    }
+  }
+
+  return daftarBaris;
+}
+
+//Menampilkan struktur Tree (Pohon Rute) hasil BFS di panel
+function tampilkanPohonRute() {
+  hentikanAnimasiJelajah();
+  hentikanAnimasiKupu();
+  perbaruiMarkerDiPeta();
+  setTombolJelajahAktif("tombol-pohon-rute");
+
+  const idAkar = ambilAkarJelajah();
+  const lokasiAkar = cariLokasiBerdasarkanId(idAkar);
+  const pohon = buatPohon(graphKampus, idAkar);
+
+  const wadahJelajah = document.getElementById("wadah-hasil-jelajah");
+  const judulJelajah = document.getElementById("judul-hasil-jelajah");
+  const isiJelajah = document.getElementById("isi-hasil-jelajah");
+
+  judulJelajah.textContent =
+    "Pohon rute dari " + lokasiAkar.nama + ":";
+
+  if (pohon !== null) {
+    const barisPohon = susunTeksPohon(pohon, pohon.akar, "", true, true);
+    isiJelajah.textContent = barisPohon.join("\n");
+  } else {
+    isiJelajah.textContent = "Pohon rute gagal dibuat.";
+  }
+
+  wadahJelajah.hidden = false;
 }
 
 //Fungsi utama yang dijalankan otomatis setelah seluruh halaman selesai dimuat
@@ -786,6 +943,14 @@ function mulaiAplikasi() {
       ubahModeRute(this.value);
     });
   }
+
+  document.getElementById("tombol-jelajah-bfs").addEventListener("click", function () {
+    jalankanAnimasiJelajah("BFS");
+  });
+  document.getElementById("tombol-jelajah-dfs").addEventListener("click", function () {
+    jalankanAnimasiJelajah("DFS");
+  });
+  document.getElementById("tombol-pohon-rute").addEventListener("click", tampilkanPohonRute);
 
   perbaruiSemuaTampilan();
 }

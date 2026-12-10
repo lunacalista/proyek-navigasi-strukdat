@@ -533,6 +533,66 @@ body {
 }
 
 /* =========================================================
+   Kartu Jelajahi Jaringan Jalan (BFS, DFS, dan Pohon Rute)
+   ========================================================= */
+.daftar-tombol-jelajah {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tombol-jelajah {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--warna-emas-halus);
+  background-color: #ffffff;
+  color: var(--warna-teks);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tombol-jelajah:hover {
+  border-color: var(--warna-biru-safir);
+  background-color: var(--warna-biru-es);
+}
+
+.tombol-jelajah.aktif {
+  background-color: var(--warna-biru-es);
+  border-color: var(--warna-biru-safir);
+  color: var(--warna-biru-midnight);
+  box-shadow: 0 2px 6px rgba(37, 75, 140, 0.14);
+}
+
+.wadah-hasil-jelajah {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #faf7f0;
+  border: 1px solid var(--warna-emas-halus);
+  border-radius: 10px;
+}
+
+.judul-jelajah {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--warna-biru-midnight);
+  margin-bottom: 8px;
+}
+
+.isi-jelajah {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--warna-teks);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* =========================================================
    Area Peta & Ornamen Kupu-kupu di Pojok Kanan Atas
    ========================================================= */
 .wadah-peta {
@@ -591,6 +651,14 @@ body {
   width: 28px;
   height: 28px;
   background-color: #e67e22;
+}
+
+/* Marker penelusuran BFS/DFS: biru morpho menyala dengan nomor urutan */
+.marker-jelajah {
+  width: 28px;
+  height: 28px;
+  background-color: #2563eb;
+  box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.35), 0 2px 6px rgba(16, 32, 62, 0.4);
 }
 
 /* Kupu-kupu biru yang terbang mengepakkan sayap di sepanjang rute */
