@@ -84,7 +84,7 @@ Menelusuri graph sedalam mungkin ke satu cabang sebelum mundur (*backtrack*) men
 Membangun struktur data **Tree** dari hasil penelusuran BFS dimulai dari `akar`. Setiap simpul menyimpan `{ id, induk, anak: [...] }`, di mana simpul akar memiliki `induk: null` dan setiap tetangga yang baru pertama kali ditemukan dicatat sebagai `anak` dari simpul penemunya. *(Disimpan di `algoritma.js` sebagai bahan materi EAS dan dapat diuji melalui Developer Console browser.)*
 
 ### 6. Algoritma Dijkstra: `dijkstra(graph, asal, tujuan)`
-Mencari jalur dengan **total bobot jarak (meter) terpendek** dari `asal` ke `tujuan` (tanpa *min-heap*, menggunakan loop `for` biasa dengan kompleksitas $O(V^2 + E)$):
+Mencari jalur dengan **total bobot jarak (meter) terpendek** dari `asal` ke `tujuan` (tanpa *min-heap*, menggunakan loop `for` biasa dengan kompleksitas O(V² + E):
 1. Inisialisasi jarak seluruh node menjadi `Infinity`, kecuali `asal = 0`, dan catat `sebelumnya = null`.
 2. Pada setiap iterasi, pilih node yang belum diproses dengan jarak sementara terkecil.
 3. Lakukan *relaxation* ke semua tetangga yang belum diproses: jika `jarakSekarang + bobotJalan < jarakTetangga`, perbarui jarak dan catat `sebelumnya[tetangga] = nodeSekarang`.
